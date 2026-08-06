@@ -1,0 +1,1023 @@
+{
+  "active": true,
+  "activeVersionId": "491d9247-d685-4431-addf-287991744964",
+  "connections": {
+    "Exact Final QC Passed?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Full Render Ready",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Full Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Exact Final Render Request Valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read Exact Final Approval",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Full Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Full Render Input Valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Immutable Approval Provided?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Full Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Full Renderer Response Valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read Exact Final QC",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Full Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Immutable Approval Provided?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read Exact Final Render Request",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Await Manual Approval",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Immutable Final Approval Valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Full Rendering",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Await Matching Manual Approval",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Full Render Blocked": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Blocked Full Render Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Full Render Ready": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Final Full Render Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Full Rendering": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Render C2 Full Video",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Final QC Read Error": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Full Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Final Request Read Error": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Full Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Full Render Error": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Full Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Full Render Input": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Full Render Input Valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read Exact Final Approval": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Validate Immutable Final Approval",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Await Matching Manual Approval",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read Exact Final QC": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Validate Exact Final QC",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Normalize Final QC Read Error",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read Exact Final Render Request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Validate Exact Final Render Request",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Normalize Final Request Read Error",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Render C2 Full Video": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Validate Full Renderer Response",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Normalize Full Render Error",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Validate Exact Final QC": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Exact Final QC Passed?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Validate Exact Final Render Request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Exact Final Render Request Valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Validate Full Renderer Response": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Full Renderer Response Valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Validate Immutable Final Approval": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Immutable Final Approval Valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize Full Render Input",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-07-10T21:12:50.681+00:00",
+  "description": "Channel 2 Stage 10: exact immutable final render request plus matching approval gate, private final renderer call, output/QC validation, and automatic continuation after Stage 9 approval.",
+  "id": "c2FRn8K5Zv3Lp6Qs",
+  "isArchived": false,
+  "meta": null,
+  "name": "C2 FULL RENDER subworkflow - STAGE 10",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "c2-full-render-trigger",
+      "name": "When Executed by Another Workflow",
+      "parameters": {},
+      "position": [
+        -1220,
+        0
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-full-render-normalize",
+      "name": "Normalize Full Render Input",
+      "parameters": {
+        "jsCode": "function first(...values) {\n  for (const value of values) if (value !== undefined && value !== null && value !== '') return value;\n  return '';\n}\nfunction key(value) { return String(value || '').trim().replace(/^\\/+/, ''); }\nconst input = { ...$json };\nconst rowId = String(first(input.row_id, input.source_row_id, input.Id, input.id, '')).trim();\nconst bucket = String(first(input.storage_bucket, 'channel-2')).trim();\nconst requestKey = key(first(input.final_render_request_key, input.render_request_key, ''));\nconst approvalKey = key(first(input.approval_key, input.final_render_approval_key, ''));\nconst blockers = [];\nif (!/^[0-9]+$/.test(rowId)) blockers.push('invalid_row_id');\nif (bucket !== 'channel-2') blockers.push('channel_2_bucket_required');\nif (!requestKey || /latest|current|candidate|\\/generated\\//i.test(requestKey) || !(rowId && new RegExp(`^videos/row-${rowId}/30_timeline/render_request\\\\.final\\\\.v[0-9]{3}\\\\.json$`).test(requestKey))) blockers.push('invalid_final_render_request_key');\nif (approvalKey && (/latest|current|candidate|\\/generated\\//i.test(approvalKey) || !(rowId && new RegExp(`^videos/row-${rowId}/30_timeline/final_render_approval\\\\.v[0-9]{3}\\\\.json$`).test(approvalKey)))) blockers.push('invalid_approval_key');\nif (input.force_rerender === true) blockers.push('force_rerender_rejected_create_new_final_request_version');\nreturn [{ json: {\n  ...input,\n  channel_id: 'channel-2',\n  row_id: rowId,\n  storage_bucket: bucket,\n  final_render_request_key: requestKey,\n  approval_key: approvalKey,\n  approval_provided: Boolean(approvalKey),\n  full_render_input_valid: blockers.length === 0,\n  blockers,\n  full_render_progress: blockers.length === 0 ? (approvalKey ? 'Full Render Approval Validating' : 'Preview Ready - Final Request Prepared - Approval Required') : 'Full Render Blocked',\n  full_render_stage: 'input_normalized'\n} }];"
+      },
+      "position": [
+        -1000,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-full-render-input-valid",
+      "name": "Full Render Input Valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-full-render-input-valid-condition",
+              "leftValue": "={{ $json.full_render_input_valid === true ? 'valid' : 'invalid' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "valid"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        -760,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-full-render-approval-provided",
+      "name": "Immutable Approval Provided?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-full-render-approval-provided-condition",
+              "leftValue": "={{ $json.approval_provided === true ? 'provided' : 'missing' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "provided"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        -520,
+        -180
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-full-render-await-no-approval",
+      "name": "Await Manual Approval",
+      "parameters": {
+        "jsCode": "const base = $json || {};\nreturn [{ json: {\n  ...base,\n  schema_version: 'c2_full_render_subworkflow_output.v1',\n  ok: false,\n  safe_stop: true,\n  final_stage: 'c2_full_render_automatic_approval_missing',\n  render_status: 'automatic_approval_artifact_missing',\n  progress: 'Full Render Blocked - Automatic Approval Missing',\n  retryable: true,\n  review_note: `Full render did not start because Stage 9 did not provide the exact immutable approval artifact for ${base.final_render_request_key}.`,\n  next_required_stage: 'rerun_stage_9_automatic_approval'\n} }];"
+      },
+      "position": [
+        -280,
+        40
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-full-render-read-request",
+      "name": "Read Exact Final Render Request",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "none",
+        "method": "GET",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        },
+        "url": "={{ `https://minio-api.jcortesn8n.cfd/${$json.storage_bucket}/${$json.final_render_request_key}` }}"
+      },
+      "position": [
+        -280,
+        -300
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-full-render-validate-request",
+      "name": "Validate Exact Final Render Request",
+      "parameters": {
+        "jsCode": "const input = $('Normalize Full Render Input').first().json;\nconst request = $json || {};\nconst issues = [];\nconst requestKey = input.final_render_request_key;\nconst keyVersion = (requestKey.match(/render_request\\.final\\.(v[0-9]+)\\.json$/) || [])[1] || '';\nif (request.schema_version !== 'c2_render_request.final.v1') issues.push('final_request_schema_mismatch');\nif (request.channel_id !== 'channel-2') issues.push('final_request_channel_mismatch');\nif (String(request.row_id || '') !== input.row_id) issues.push('final_request_row_mismatch');\nif (String(request.render_mode || '') !== 'full_video') issues.push('final_request_mode_mismatch');\nif (String(request.render_request_version || '') !== keyVersion) issues.push('final_request_version_mismatch');\nconst signature = String(request.input_signature || '').trim().toLowerCase();\nif (!/^[a-f0-9]{64}$/.test(signature)) issues.push('final_request_input_signature_invalid');\nfor (const field of ['timeline_key', 'asset_lock_key', 'speech_map_key', 'voiceover_key']) {\n  const value = String(request[field] || '');\n  if (!value || /latest|current|candidate|\\/generated\\//i.test(value)) issues.push(`invalid_${field}`);\n}\nconst outputs = request.outputs || {};\nfor (const field of ['final_1080p_key', 'final_720p_key', 'qc_report_key']) {\n  const value = String(outputs[field] || '');\n  if (!value || !keyVersion || !value.includes(keyVersion) || /latest|current|candidate|\\/generated\\//i.test(value)) issues.push(`invalid_${field}`);\n}\nconst expectedApprovalKey = String((request.approval || {}).approval_key || '');\nif (expectedApprovalKey !== input.approval_key || (request.approval || {}).required !== true) issues.push('approval_key_mismatch');\nconst hashes = request.input_hashes || {};\nfor (const field of ['timeline_sha256', 'asset_lock_sha256', 'speech_map_sha256', 'voiceover_sha256']) if (!/^[a-f0-9]{64}$/i.test(String(hashes[field] || ''))) issues.push(`invalid_${field}`);\nreturn [{ json: {\n  ...input,\n  final_render_request: request,\n  final_render_request_version: keyVersion,\n  final_render_request_input_signature: signature,\n  final_request_valid: issues.length === 0,\n  full_render_validation_errors: issues,\n  full_render_progress: issues.length === 0 ? 'Full Render Approval Validating' : 'Full Render Blocked',\n  full_render_stage: 'exact_final_request_validated'\n} }];"
+      },
+      "position": [
+        -40,
+        -300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-full-render-request-valid",
+      "name": "Exact Final Render Request Valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-full-render-request-valid-condition",
+              "leftValue": "={{ $json.final_request_valid === true ? 'valid' : 'invalid' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "valid"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        200,
+        -300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-full-render-read-approval",
+      "name": "Read Exact Final Approval",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "none",
+        "method": "GET",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        },
+        "url": "={{ `https://minio-api.jcortesn8n.cfd/${$json.storage_bucket}/${$json.approval_key}` }}"
+      },
+      "position": [
+        440,
+        -420
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-full-render-validate-approval",
+      "name": "Validate Immutable Final Approval",
+      "parameters": {
+        "jsCode": "const base = $('Validate Exact Final Render Request').first().json;\nconst approval = $json || {};\nconst issues = [];\nif (approval.schema_version !== 'c2_final_render_approval.v1') issues.push('approval_schema_mismatch');\nif (approval.channel_id !== 'channel-2') issues.push('approval_channel_mismatch');\nif (String(approval.row_id || '') !== base.row_id) issues.push('approval_row_mismatch');\nif (approval.approval_status !== 'approved_for_full_render') issues.push('approval_status_not_approved');\nif (!String(approval.approved_by || '').trim()) issues.push('approval_missing_approved_by');\nif (String(approval.render_request_key || '') !== base.final_render_request_key) issues.push('approval_render_request_key_mismatch');\nif (String(approval.render_request_version || '') !== base.final_render_request_version) issues.push('approval_render_request_version_mismatch');\nif (String(approval.render_request_input_signature || '').toLowerCase() !== base.final_render_request_input_signature) issues.push('approval_render_request_signature_mismatch');\nreturn [{ json: {\n  ...base,\n  final_approval: approval,\n  final_approval_valid: issues.length === 0,\n  full_render_validation_errors: [...(base.full_render_validation_errors || []), ...issues],\n  full_render_progress: issues.length === 0 ? 'Rendering Full Video' : 'Preview Ready - Final Request Prepared - Approval Required',\n  full_render_stage: 'immutable_approval_validated'\n} }];"
+      },
+      "position": [
+        680,
+        -420
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-full-render-approval-valid",
+      "name": "Immutable Final Approval Valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-full-render-approval-valid-condition",
+              "leftValue": "={{ $json.final_approval_valid === true ? 'valid' : 'invalid' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "valid"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        920,
+        -420
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-full-render-await-invalid-approval",
+      "name": "Await Matching Manual Approval",
+      "parameters": {
+        "jsCode": "const base = $json || {};\nconst reasons = [...new Set((base.full_render_validation_errors || []).map(value => String(value || '').trim()).filter(Boolean))];\nreturn [{ json: {\n  ...base,\n  schema_version: 'c2_full_render_subworkflow_output.v1',\n  ok: false,\n  safe_stop: true,\n  final_stage: 'c2_full_render_automatic_approval_invalid',\n  render_status: 'automatic_approval_artifact_invalid',\n  progress: 'Full Render Blocked - Automatic Approval Invalid',\n  retryable: true,\n  blockers: reasons,\n  review_note: `Full render did not start because the automatic Stage 9 approval is missing or does not match the final request. ${reasons.join(' | ')}`.slice(0, 1600),\n  next_required_stage: 'rerun_stage_9_automatic_approval'\n} }];"
+      },
+      "position": [
+        1160,
+        -180
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-full-render-mark-running",
+      "name": "Mark C2 Full Rendering",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "Rendering Full Video",
+            "review_notes": "={{ `Stage 10 started after matching immutable approval ${$json.approval_key}. Final request ${$json.final_render_request_key} (${ $json.final_render_request_version }, signature ${$json.final_render_request_input_signature}).` }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        1160,
+        -540
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-full-render-call-helper",
+      "name": "Render C2 Full Video",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "none",
+        "contentType": "json",
+        "jsonBody": "={{ JSON.stringify({ storage_bucket: $('Validate Immutable Final Approval').first().json.storage_bucket, render_request_key: $('Validate Immutable Final Approval').first().json.final_render_request_key, approval_key: $('Validate Immutable Final Approval').first().json.approval_key, force_rerender: false, dry_run: false }) }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 3600000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "http://channel2-render-helper:8790/c2/render-final"
+      },
+      "position": [
+        1400,
+        -540
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-full-render-validate-response",
+      "name": "Validate Full Renderer Response",
+      "parameters": {
+        "jsCode": "const input = $('Validate Immutable Final Approval').first().json;\nconst result = $json || {};\nconst issues = [];\nconst version = input.final_render_request_version;\nif (result.ok !== true) issues.push('renderer_ok_not_true');\nif (!new Set(['full_render_ready', 'full_render_reused']).has(String(result.render_stage || ''))) issues.push('unexpected_render_stage');\nif (String(result.row_id || '') !== input.row_id) issues.push('renderer_row_id_mismatch');\nif (String(result.render_request_key || '') !== input.final_render_request_key) issues.push('renderer_request_key_mismatch');\nif (String(result.render_request_version || '') !== version) issues.push('renderer_request_version_mismatch');\nif (String(result.render_request_input_signature || '').toLowerCase() !== input.final_render_request_input_signature) issues.push('renderer_request_signature_mismatch');\nif (String(result.approval_key || '') !== input.approval_key) issues.push('renderer_approval_key_mismatch');\nif (!/^[a-f0-9]{64}$/i.test(String(result.approval_sha256 || ''))) issues.push('renderer_approval_sha256_invalid');\nconst outputPairs = [['final_1080p_key', 'final_1080p_url'], ['final_720p_key', 'final_720p_url'], ['qc_report_key', 'qc_report_url']];\nconst prefix = `https://minio-api.jcortesn8n.cfd/${input.storage_bucket}/`;\nfor (const [keyField, urlField] of outputPairs) {\n  const key = String(result[keyField] || '');\n  const url = String(result[urlField] || '');\n  if (!key || !key.includes(version) || /latest|current|candidate|\\/generated\\//i.test(key)) issues.push(`invalid_${keyField}`);\n  if (url !== `${prefix}${key}`) issues.push(`invalid_${urlField}`);\n}\nif (result.qc_report?.passed !== true) issues.push('renderer_qc_not_passed');\nreturn [{ json: {\n  ...input,\n  full_render_response: result,\n  full_render_response_valid: issues.length === 0,\n  full_render_validation_errors: [...(input.full_render_validation_errors || []), ...issues],\n  full_render_progress: issues.length === 0 ? 'Rendering Full Video' : 'Full Render Blocked',\n  full_render_stage: 'renderer_response_validated'\n} }];"
+      },
+      "position": [
+        1640,
+        -620
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-full-render-response-valid",
+      "name": "Full Renderer Response Valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-full-render-response-valid-condition",
+              "leftValue": "={{ $json.full_render_response_valid === true ? 'valid' : 'invalid' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "valid"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1880,
+        -620
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-full-render-read-qc",
+      "name": "Read Exact Final QC",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "none",
+        "method": "GET",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        },
+        "url": "={{ `https://minio-api.jcortesn8n.cfd/${$('Validate Full Renderer Response').first().json.storage_bucket}/${$('Validate Full Renderer Response').first().json.full_render_response.qc_report_key}` }}"
+      },
+      "position": [
+        2120,
+        -740
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-full-render-validate-qc",
+      "name": "Validate Exact Final QC",
+      "parameters": {
+        "jsCode": "const render = $('Validate Full Renderer Response').first().json;\nconst qc = $json || {};\nconst response = render.full_render_response || {};\nconst issues = [];\nif (qc.schema_version !== 'c2_final_render_qc.v1') issues.push('final_qc_schema_mismatch');\nif (qc.passed !== true) issues.push('final_qc_not_passed');\nif (qc.channel_id !== 'channel-2') issues.push('final_qc_channel_mismatch');\nif (String(qc.row_id || '') !== render.row_id) issues.push('final_qc_row_id_mismatch');\nif (String(qc.render_request_key || '') !== render.final_render_request_key) issues.push('final_qc_request_key_mismatch');\nif (String(qc.render_request_version || '') !== render.final_render_request_version) issues.push('final_qc_request_version_mismatch');\nif (String(qc.render_request_input_signature || '').toLowerCase() !== render.final_render_request_input_signature) issues.push('final_qc_request_signature_mismatch');\nconst outputs = qc.outputs || {};\nfor (const field of ['final_1080p_key', 'final_720p_key']) if (String(outputs[field] || '') !== String(response[field] || '')) issues.push(`final_qc_${field}_mismatch`);\nreturn [{ json: {\n  ...render,\n  exact_final_qc_report: qc,\n  final_qc_valid: issues.length === 0,\n  full_render_validation_errors: [...(render.full_render_validation_errors || []), ...issues],\n  full_render_progress: issues.length === 0 ? 'Full Render QC Passed' : 'Full Render Blocked',\n  full_render_stage: 'exact_final_qc_validated'\n} }];"
+      },
+      "position": [
+        2360,
+        -740
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-full-render-qc-valid",
+      "name": "Exact Final QC Passed?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-full-render-qc-valid-condition",
+              "leftValue": "={{ $json.final_qc_valid === true ? 'passed' : 'failed' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "passed"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        2600,
+        -740
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-full-render-normalize-request-error",
+      "name": "Normalize Final Request Read Error",
+      "parameters": {
+        "jsCode": "const input = $('Normalize Full Render Input').first().json;\nconst raw = $json || {};\nconst error = raw.error || raw;\nconst status = Number(raw.statusCode || error.statusCode || error.httpCode || 0);\nconst message = String(error.message || error.description || error.detail || JSON.stringify(error)).slice(0, 1200);\nreturn [{ json: { ...input, full_render_error_status: status, full_render_error: `Exact final render request read failed: ${message}`, full_render_validation_errors: [`final_request_read_http_${status || 'unknown'}`], full_render_progress: 'Full Render Blocked', full_render_stage: 'final_request_read_error' } }];"
+      },
+      "position": [
+        -40,
+        20
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-full-render-normalize-render-error",
+      "name": "Normalize Full Render Error",
+      "parameters": {
+        "jsCode": "const input = $('Validate Immutable Final Approval').first().json;\nconst raw = $json || {};\nconst error = raw.error || raw;\nconst status = Number(raw.statusCode || error.statusCode || error.httpCode || 0);\nconst message = String(error.message || error.description || error.detail || JSON.stringify(error)).slice(0, 1200);\nreturn [{ json: { ...input, full_render_error_status: status, full_render_error: `Full render failed: ${message}`, full_render_validation_errors: [...(input.full_render_validation_errors || []), `full_render_http_${status || 'unknown'}`], full_render_progress: status === 409 ? 'Full Render In Progress' : 'Full Render Blocked', full_render_stage: 'render_error' } }];"
+      },
+      "position": [
+        1640,
+        -260
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-full-render-normalize-qc-error",
+      "name": "Normalize Final QC Read Error",
+      "parameters": {
+        "jsCode": "const render = $('Validate Full Renderer Response').first().json;\nconst raw = $json || {};\nconst error = raw.error || raw;\nconst status = Number(raw.statusCode || error.statusCode || error.httpCode || 0);\nconst message = String(error.message || error.description || error.detail || JSON.stringify(error)).slice(0, 1200);\nreturn [{ json: { ...render, final_qc_valid: false, full_render_error_status: status, full_render_error: `Exact final QC read failed: ${message}`, full_render_validation_errors: [...(render.full_render_validation_errors || []), `final_qc_read_http_${status || 'unknown'}`], full_render_progress: 'Full Render Blocked', full_render_stage: 'final_qc_read_error' } }];"
+      },
+      "position": [
+        2360,
+        -420
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-full-render-mark-ready",
+      "name": "Mark C2 Full Render Ready",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "Full Render QC Passed",
+            "review_notes": "={{ `Stage 10 ${$json.full_render_response.reused_existing_render ? 'reused' : 'rendered'} final ${$json.final_render_request_version}. 1080p: ${$json.full_render_response.final_1080p_url}. 720p: ${$json.full_render_response.final_720p_url}. QC: ${$json.full_render_response.qc_report_url}. Continuing automatically to the publishing package.` }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        2840,
+        -860
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-full-render-ready-output",
+      "name": "Final Full Render Output",
+      "parameters": {
+        "jsCode": "const base = $('Validate Exact Final QC').first().json;\nconst response = base.full_render_response || {};\nreturn [{ json: {\n  ...base,\n  schema_version: 'c2_full_render_subworkflow_output.v1',\n  ok: true,\n  safe_stop: false,\n  final_stage: 'c2_full_render_ready',\n  render_status: response.reused_existing_render ? 'full_render_cached' : 'full_render_passed',\n  progress: 'Full Render QC Passed',\n  final_1080p_url: response.final_1080p_url,\n  final_720p_url: response.final_720p_url,\n  qc_report_url: response.qc_report_url,\n  qc_report: base.exact_final_qc_report,\n  next_required_stage: 'publishing_package'\n} }];"
+      },
+      "position": [
+        3080,
+        -860
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-full-render-mark-blocked",
+      "name": "Mark C2 Full Render Blocked",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "Full Render Blocked",
+            "review_notes": "={{ `Stage 10 stopped safely. ${[...new Set([...(Array.isArray($json.blockers) ? $json.blockers : []), ...(Array.isArray($json.full_render_validation_errors) ? $json.full_render_validation_errors : []), $json.full_render_error].filter(Boolean))].join(' | ') || 'Full render validation failed.'}`.slice(0, 1800) }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        2840,
+        -200
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-full-render-blocked-output",
+      "name": "Blocked Full Render Output",
+      "parameters": {
+        "jsCode": "const base = $json || {};\nconst reasons = [...new Set([...(Array.isArray(base.blockers) ? base.blockers : []), ...(Array.isArray(base.full_render_validation_errors) ? base.full_render_validation_errors : []), base.full_render_error].map(value => String(value || '').trim()).filter(Boolean))];\nconst inProgress = base.full_render_progress === 'Full Render In Progress';\nreturn [{ json: {\n  ...base,\n  schema_version: 'c2_full_render_subworkflow_output.v1',\n  ok: false,\n  safe_stop: true,\n  final_stage: inProgress ? 'c2_full_render_in_progress' : 'c2_full_render_blocked',\n  render_status: inProgress ? 'full_render_in_progress' : 'full_render_failed_blocked',\n  progress: inProgress ? 'Full Render In Progress' : 'Full Render Blocked',\n  blockers: reasons,\n  retryable: inProgress || [0, 408, 429, 500, 502, 503, 504].includes(Number(base.full_render_error_status || 0)),\n  next_required_stage: inProgress ? 'await_full_render' : 'fix_full_render'\n} }];"
+      },
+      "position": [
+        3080,
+        -200
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-full-render-note",
+      "name": "Stage 10 Contract",
+      "parameters": {
+        "color": 4,
+        "content": "Channel 2 Stage 10 only.\n\nThe workflow never discovers latest paths or creates approval. It requires an exact versioned final request and the matching immutable approval artifact created automatically by Stage 9. It re-reads the final request and approval, marks the row before the private renderer call, validates the renderer response, and re-reads the exact QC report.\n\nA missing or invalid approval is an automatic failure with no render. Channel 1 is never read or modified. Passed final QC continues automatically to Stage 11.",
+        "height": 320,
+        "width": 1500
+      },
+      "position": [
+        -1220,
+        -620
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "parentFolderId": "tWjotqvWUVfHzlr4",
+  "pinData": null,
+  "settings": {
+    "availableInMCP": false,
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "triggerCount": 0,
+  "updatedAt": "2026-07-13T23:10:24.191+00:00",
+  "versionCounter": 4,
+  "versionId": "491d9247-d685-4431-addf-287991744964"
+}

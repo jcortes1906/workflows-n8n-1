@@ -1,0 +1,693 @@
+{
+  "active": true,
+  "activeVersionId": "af4bf627-d438-4c80-97dd-6734bacc51de",
+  "connections": {
+    "Automatic Final Approval Valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Final Request Ready",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Final Request Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Build Immutable Final Render Request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Validate Final Request Builder Result",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Normalize Final Request Build Error",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Create Automatic Final Render Approval": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Validate Automatic Final Approval",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Final Request Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Final Request Auto-Approved Output": {
+      "main": []
+    },
+    "Final Request Builder Result Valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Create Automatic Final Render Approval",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Final Request Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Final Request Input Ready?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Final Request Building",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Final Request Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Final Request Blocked": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Blocked Final Request Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Final Request Building": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build Immutable Final Render Request",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Final Request Ready": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Final Request Auto-Approved Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Final Request Build Error": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Final Request Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Final Request Input": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Final Request Input Ready?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare C2 Final Request Blocked": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Final Request Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Validate Automatic Final Approval": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Automatic Final Approval Valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Validate Final Request Builder Result": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Final Request Builder Result Valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize Final Request Input",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-07-10T21:04:42.698+00:00",
+  "description": "Channel 2 Stage 9: build/reuse one exact immutable full-video render request, update the row to approval-required, and stop before any final render.",
+  "id": "c2FRq9M4Xw7Kp2Dz",
+  "isArchived": false,
+  "meta": null,
+  "name": "C2 BUILD + AUTO-APPROVE FINAL RENDER REQUEST - STAGE 9",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "c2-final-request-trigger",
+      "name": "When Executed by Another Workflow",
+      "parameters": {},
+      "position": [
+        -900,
+        0
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-final-request-normalize",
+      "name": "Normalize Final Request Input",
+      "parameters": {
+        "jsCode": "function key(value) { return String(value || '').trim().replace(/^\\/+/, ''); }\nconst input = { ...$json };\nconst rowId = String(input.row_id || input.source_row_id || '').trim();\nconst bucket = String(input.storage_bucket || 'channel-2').trim();\nconst fullTimelineKey = key(input.full_timeline_key);\nconst assetLockKey = key(input.asset_lock_key);\nconst speechMapKey = key(input.speech_map_key);\nconst voiceoverKey = key(input.voiceover_key);\nconst previewGateQcKeys = input.preview_gate_qc_keys || {};\nconst blockers = Array.isArray(input.handoff_contract_blockers) ? [...input.handoff_contract_blockers] : [];\nif (!/^[0-9]+$/.test(rowId)) blockers.push('invalid_row_id');\nif (bucket !== 'channel-2') blockers.push('channel_2_bucket_required');\nif (input.all_preview_gates_passed !== true) blockers.push('all_preview_gates_not_passed');\nconst exact = (value, expression, label) => {\n  if (!value || /latest|current|candidate|\\/generated\\//i.test(value) || !expression.test(value)) blockers.push(`invalid_${label}`);\n};\nif (rowId) {\n  exact(fullTimelineKey, new RegExp(`^videos/row-${rowId}/30_timeline/timeline\\\\.full\\\\.v[0-9]{3}\\\\.json$`), 'full_timeline_key');\n  exact(assetLockKey, new RegExp(`^videos/row-${rowId}/26_asset_lock/asset_lock\\\\.v[0-9]{3}\\\\.json$`), 'asset_lock_key');\n  exact(speechMapKey, new RegExp(`^videos/row-${rowId}/30_timeline/speech_map\\\\.v[0-9]{3}\\\\.json$`), 'speech_map_key');\n  exact(voiceoverKey, new RegExp(`^videos/row-${rowId}/20_voiceover/full_voiceover\\\\.mp3$`), 'voiceover_key');\n  for (const label of ['beginning', 'middle', 'ending']) {\n    exact(key(previewGateQcKeys[label]), new RegExp(`^videos/row-${rowId}/90_qc/${label}_preview_qc\\\\.v[0-9]{3}\\\\.json$`), `${label}_preview_qc_key`);\n  }\n}\nconst uniqueBlockers = [...new Set(blockers)];\nreturn [{ json: {\n  ...input,\n  channel_id: 'channel-2', row_id: rowId, storage_bucket: bucket,\n  full_timeline_key: fullTimelineKey, asset_lock_key: assetLockKey,\n  speech_map_key: speechMapKey, voiceover_key: voiceoverKey,\n  preview_gate_qc_keys: Object.fromEntries(Object.entries(previewGateQcKeys).map(([label, value]) => [label, key(value)])),\n  final_request_build_allowed: uniqueBlockers.length === 0,\n  blockers: uniqueBlockers,\n  final_request_progress: uniqueBlockers.length === 0 ? 'Building Final Render Request After BME Gates' : 'Final Render Request Blocked',\n  final_request_stage: 'input_normalized_bme_gates'\n} }];"
+      },
+      "position": [
+        -680,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-final-request-input-ready",
+      "name": "Final Request Input Ready?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-final-request-input-valid",
+              "leftValue": "={{ $json.final_request_build_allowed === true ? 'valid' : 'invalid' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "valid"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        -440,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-final-request-mark-building",
+      "name": "Mark C2 Final Request Building",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "Building Final Render Request",
+            "review_notes": "={{ `Stage 9 validating immutable full timeline ${$json.full_timeline_key}, asset lock ${$json.asset_lock_key}, speech map ${$json.speech_map_key}, and voiceover ${$json.voiceover_key}. No full render has started.` }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        -200,
+        -180
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-final-request-build",
+      "name": "Build Immutable Final Render Request",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "none",
+        "contentType": "json",
+        "jsonBody": "={{ JSON.stringify({ storage_bucket: $('Normalize Final Request Input').first().json.storage_bucket, row_id: $('Normalize Final Request Input').first().json.row_id, run_id: String($('Normalize Final Request Input').first().json.run_id || ''), full_timeline_key: $('Normalize Final Request Input').first().json.full_timeline_key, asset_lock_key: $('Normalize Final Request Input').first().json.asset_lock_key, speech_map_key: $('Normalize Final Request Input').first().json.speech_map_key, voiceover_key: $('Normalize Final Request Input').first().json.voiceover_key, preview_gate_qc_keys: $('Normalize Final Request Input').first().json.preview_gate_qc_keys }) }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 120000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "http://channel2-render-helper:8790/c2/build-final-render-request"
+      },
+      "position": [
+        40,
+        -180
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-final-request-validate",
+      "name": "Validate Final Request Builder Result",
+      "parameters": {
+        "jsCode": "const input = $('Normalize Final Request Input').first().json;\nconst result = $json || {};\nconst issues = [];\nif (result.ok !== true) issues.push('builder_ok_not_true');\nif (!new Set(['final_render_request_ready', 'final_render_request_reused']).has(String(result.final_request_stage || ''))) issues.push('unexpected_final_request_stage');\nif (String(result.row_id || '') !== input.row_id) issues.push('row_id_mismatch');\nconst requestKey = String(result.final_render_request_key || '');\nconst requestVersion = String(result.final_render_request_version || '');\nconst signature = String(result.final_render_request_input_signature || '').toLowerCase();\nconst approvalKey = String(result.approval_key || '');\nif (!new RegExp(`^videos/row-${input.row_id}/30_timeline/render_request\\\\.final\\\\.v[0-9]{3}\\\\.json$`).test(requestKey)) issues.push('invalid_final_render_request_key');\nif (!/^v[0-9]{3}$/.test(requestVersion) || !requestKey.includes(requestVersion)) issues.push('invalid_final_render_request_version');\nif (!/^[a-f0-9]{64}$/.test(signature)) issues.push('invalid_final_render_request_signature');\nif (!new RegExp(`^videos/row-${input.row_id}/30_timeline/final_render_approval\\\\.v[0-9]{3}\\\\.json$`).test(approvalKey) || !approvalKey.includes(requestVersion)) issues.push('invalid_approval_key');\nconst urlPrefix = `https://minio-api.jcortesn8n.cfd/${input.storage_bucket}/`;\nif (String(result.final_render_request_url || '') !== `${urlPrefix}${requestKey}`) issues.push('invalid_final_render_request_url');\nif (String(result.approval_url || '') !== `${urlPrefix}${approvalKey}`) issues.push('invalid_approval_url');\nreturn [{ json: {\n  ...input,\n  final_request_result: result,\n  final_request_valid: issues.length === 0,\n  final_request_validation_errors: issues,\n  final_request_progress: issues.length === 0 ? 'Final Render Auto-Approved' : 'Final Render Request Blocked',\n  final_request_stage: 'builder_result_validated'\n} }];"
+      },
+      "position": [
+        280,
+        -260
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-final-request-result-valid",
+      "name": "Final Request Builder Result Valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-final-request-result-valid-condition",
+              "leftValue": "={{ $json.final_request_valid === true ? 'valid' : 'invalid' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "valid"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        540,
+        -260
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-final-request-normalize-error",
+      "name": "Normalize Final Request Build Error",
+      "parameters": {
+        "jsCode": "const input = $('Normalize Final Request Input').first().json;\nconst raw = $json || {};\nconst error = raw.error || raw;\nconst status = Number(raw.statusCode || error.statusCode || error.httpCode || 0);\nconst message = String(error.message || error.description || error.detail || JSON.stringify(error)).slice(0, 1200);\nreturn [{ json: {\n  ...input,\n  final_request_valid: false,\n  final_request_error_status: status,\n  final_request_error: `Final render request build failed: ${message}`,\n  final_request_validation_errors: [`final_request_build_http_${status || 'unknown'}`],\n  final_request_progress: 'Final Render Request Blocked',\n  final_request_stage: 'builder_error'\n} }];"
+      },
+      "position": [
+        280,
+        40
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-final-request-mark-ready",
+      "name": "Mark C2 Final Request Ready",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "Final Render Auto-Approved",
+            "review_notes": "={{ `Stage 9 built and automatically approved ${$json.final_request_result.final_render_request_version}. Full render continues without manual review.` }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        800,
+        -380
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-final-request-ready-output",
+      "name": "Final Request Auto-Approved Output",
+      "parameters": {
+        "jsCode": "const base = $('Validate Automatic Final Approval').first().json;\nconst result = base.final_request_result || {};\nconst approval = base.automatic_approval || {};\nreturn [{ json: {\n  ...base,\n  schema_version: 'c2_build_final_render_request_output.v2',\n  ok: true,\n  safe_stop: false,\n  final_stage: 'c2_final_render_request_auto_approved',\n  render_status: 'final_request_auto_approved',\n  progress: 'Final Render Auto-Approved',\n  final_render_request_key: result.final_render_request_key,\n  final_render_request_url: result.final_render_request_url,\n  final_render_request_version: result.final_render_request_version,\n  final_render_request_input_signature: result.final_render_request_input_signature,\n  approval_key: approval.approval_key,\n  approval_url: approval.approval_url,\n  next_required_stage: 'full_render'\n} }];"
+      },
+      "position": [
+        1060,
+        -380
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-final-request-mark-blocked",
+      "name": "Mark C2 Final Request Blocked",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "Final Render Request Blocked",
+            "review_notes": "={{ `Stage 9 stopped safely. ${[...new Set([...(Array.isArray($json.blockers) ? $json.blockers : []), ...(Array.isArray($json.final_request_validation_errors) ? $json.final_request_validation_errors : []), $json.final_request_error].filter(Boolean))].join(' | ') || 'Final render request validation failed.'}`.slice(0, 1800) }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        800,
+        80
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-final-request-blocked-output",
+      "name": "Blocked Final Request Output",
+      "parameters": {
+        "jsCode": "const base = $('Prepare C2 Final Request Blocked').first().json;\nreturn [{ json: {\n  ...base,\n  schema_version: 'c2_build_final_render_request_output.v1',\n  ok: false,\n  safe_stop: true,\n  final_stage: 'c2_final_render_request_blocked',\n  render_status: 'final_request_failed_blocked',\n  progress: 'Final Render Request Blocked',\n  blockers: base.blockers || [],\n  retryable: base.retryable === true,\n  next_required_stage: 'fix_final_request_inputs'\n} }];"
+      },
+      "position": [
+        1060,
+        80
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-final-request-note",
+      "name": "Stage 9 Contract",
+      "parameters": {
+        "color": 4,
+        "content": "Channel 2 Stage 9 only.\n\nConsumes exact immutable full timeline, asset lock, speech map, and full voiceover keys. It creates/reuses one versioned final render request and stops safely. It does not render video, infer latest paths, touch Channel 1, or create an approval artifact.\n\nThe approval artifact is a separate immutable contract that must match the request key, request version, and input signature before Stage 10 can call the private final renderer.",
+        "height": 290,
+        "width": 1180
+      },
+      "position": [
+        -900,
+        -500
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-stage9-automatic-approval",
+      "name": "Create Automatic Final Render Approval",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "none",
+        "contentType": "json",
+        "jsonBody": "={{ JSON.stringify({ storage_bucket: $json.storage_bucket, render_request_key: $json.final_request_result.final_render_request_key, approved_by: 'automatic_bme_preview_qc_v2', approval_note: 'Immutable beginning, middle, and ending preview gates plus technical QC passed; one-click pipeline approval.' }) }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 300000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "http://channel2-render-helper:8790/c2/approve-final-render"
+      },
+      "position": [
+        920,
+        -120
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-stage9-validate-automatic-approval",
+      "name": "Validate Automatic Final Approval",
+      "parameters": {
+        "jsCode": "const base = $('Validate Final Request Builder Result').first().json;\nconst result = base.final_request_result || {};\nconst approval = $json || {};\nconst issues = [];\nif (approval.ok !== true) issues.push('automatic_approval_ok_not_true');\nif (!new Set(['final_render_approved','final_render_approval_reused']).has(String(approval.approval_stage || ''))) issues.push('unexpected_automatic_approval_stage');\nif (String(approval.render_request_key || '') !== String(result.final_render_request_key || '')) issues.push('automatic_approval_request_key_mismatch');\nif (String(approval.render_request_version || '') !== String(result.final_render_request_version || '')) issues.push('automatic_approval_version_mismatch');\nif (String(approval.render_request_input_signature || '').toLowerCase() !== String(result.final_render_request_input_signature || '').toLowerCase()) issues.push('automatic_approval_signature_mismatch');\nif (String(approval.approval_key || '') !== String(result.approval_key || '')) issues.push('automatic_approval_key_mismatch');\nreturn [{ json: { ...base, automatic_approval: approval, automatic_approval_valid: issues.length === 0, final_request_validation_errors: [...(base.final_request_validation_errors || []), ...issues] } }];"
+      },
+      "position": [
+        1180,
+        -120
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-stage9-automatic-approval-valid",
+      "name": "Automatic Final Approval Valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-stage9-automatic-approval-valid-condition",
+              "leftValue": "={{ String($json.automatic_approval_valid === true) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1440,
+        -120
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-stage9-prepare-blocked-contract-v2",
+      "name": "Prepare C2 Final Request Blocked",
+      "parameters": {
+        "jsCode": "const base = { ...($json || {}) };\nconst reasons = [...new Set([\n  ...(Array.isArray(base.blockers) ? base.blockers : []),\n  ...(Array.isArray(base.final_request_validation_errors) ? base.final_request_validation_errors : []),\n  base.final_request_error\n].map(value => String(value || '').trim()).filter(Boolean))];\nconst isContractFailure = reasons.some(value => /(^|_)(invalid|missing|mismatch|contract|unvalidated)_|latest|current|candidate|generated/i.test(value));\nconst status = Number(base.final_request_error_status || 0);\nreturn [{ json: {\n  ...base,\n  blockers: reasons,\n  retryable: !isContractFailure && [0, 408, 429, 500, 502, 503, 504].includes(status),\n  final_request_blocked_prepared: true\n} }];"
+      },
+      "position": [
+        560,
+        80
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    }
+  ],
+  "parentFolderId": "tWjotqvWUVfHzlr4",
+  "pinData": null,
+  "settings": {
+    "availableInMCP": false,
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "triggerCount": 0,
+  "updatedAt": "2026-07-15T19:37:08.608+00:00",
+  "versionCounter": 4,
+  "versionId": "af4bf627-d438-4c80-97dd-6734bacc51de"
+}

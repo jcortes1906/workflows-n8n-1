@@ -1,0 +1,796 @@
+{
+  "active": true,
+  "activeVersionId": "5acd7486-bfd9-4cd0-a9d9-8b626c3cd02c",
+  "connections": {
+    "Aggregate Asset Catalog Creates": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Restore Asset Lock Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Create Immutable C2 Asset Records": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Aggregate Asset Catalog Creates",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Flow Repair Still Pending?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Wait Before Flow Repair Poll",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Ready for Timeline?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Load Existing C2 Asset Catalog": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare Missing Asset Catalog Rows",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Asset QC Blocked": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Blocked Asset QC Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Idea Assets Locked": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Final Asset Lock Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Needs New Asset Catalog Rows?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Create Immutable C2 Asset Records",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Restore Asset Lock Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Automatic Asset QC Input": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Run Automatic Asset QC and Promotion",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare Missing Asset Catalog Rows": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Needs New Asset Catalog Rows?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Ready for Timeline?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Load Existing C2 Asset Catalog",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Asset QC Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Restore Asset Lock Output": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Idea Assets Locked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Run Automatic Asset QC and Promotion": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Flow Repair Still Pending?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Wait Before Flow Repair Poll": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Run Automatic Asset QC and Promotion",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize Automatic Asset QC Input",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-07-10T18:44:09.62+00:00",
+  "description": "Channel 2 Stage 6: deterministic asset QC, immutable promotion, asset lock, and NocoDB catalog sync.",
+  "id": "c2AQp7Lk9Vx3Nm5R",
+  "isArchived": false,
+  "meta": null,
+  "name": "C2 AUTOMATIC ASSET QC + PROMOTION subworkflow - STAGE 6",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "c2-asset-qc-trigger",
+      "name": "When Executed by Another Workflow",
+      "parameters": {},
+      "position": [
+        -1060,
+        0
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-asset-qc-normalize",
+      "name": "Normalize Automatic Asset QC Input",
+      "parameters": {
+        "jsCode": "function first(...values) {\n  for (const value of values) if (value !== undefined && value !== null && value !== '') return value;\n  return '';\n}\nconst rowId = String(first($json.row_id, $json.source_row_id, '')).trim();\nconst bucket = String(first($json.storage_bucket, 'channel-2')).trim();\nconst prefix = String(first($json.project_object_prefix, `videos/row-${rowId}`)).replace(/^\\/+|\\/+$/g, '');\nconst version = String(first($json.artifact_version, '')).trim();\nconst revision = String(first($json.creative_revision_id, '')).trim();\nconst assetManifestHash = String(first($json.asset_manifest_sha256, '')).replace(/^sha256:/, '').toLowerCase();\nconst generationHash = String(first($json.image_generation_manifest_sha256, '')).replace(/^sha256:/, '').toLowerCase();\nconst issues = [];\nif (!/^[0-9]+$/.test(rowId)) issues.push('invalid_row_id');\nif (bucket !== 'channel-2') issues.push('channel_2_bucket_required');\nif (!/^v[0-9]{3}$/.test(version)) issues.push('artifact_version_invalid');\nif (revision !== `row-${rowId}-cr-${version}`) issues.push('creative_revision_invalid');\nif (!/^[a-f0-9]{64}$/.test(assetManifestHash)) issues.push('asset_manifest_hash_invalid');\nif ($json.image_generation_manifest_url && !/^[a-f0-9]{64}$/.test(generationHash)) issues.push('generation_manifest_hash_invalid');\nif (issues.length) throw new Error(`C2 automatic asset QC immutable input failed: ${issues.join(' | ')}`);\nconst base = `https://minio-api.jcortesn8n.cfd/${bucket}/${prefix}/25_assets`;\nreturn [{ json: {\n  ...$json,\n  channel_id: 'channel-2', row_id: rowId, storage_bucket: bucket, project_object_prefix: prefix,\n  artifact_version: version, creative_revision_id: revision,\n  asset_manifest_url: String(first($json.asset_manifest_url, `${base}/asset_manifest.${version}.json`)),\n  asset_manifest_sha256: assetManifestHash,\n  asset_requests_url: String(first($json.asset_requests_url, `${base}/asset_requests.${version}.json`)),\n  image_generation_manifest_url: String(first($json.image_generation_manifest_url, '')),\n  image_generation_manifest_sha256: generationHash,\n  max_regeneration_rounds: 15,\n  min_quality_score: Math.max(0.72, Math.min(0.95, Number(first($json.min_quality_score, 0.72)))),\n  allow_real_image_generation: true,\n  allow_paid_fallback: $json.allow_paid_fallback !== false,\n  trusted_request_ids: Array.isArray($json.trusted_request_ids) ? $json.trusted_request_ids : [],\n  forced_reject_feedback_by_request_id: $json.forced_reject_feedback_by_request_id || {},\n  style_version: String(first($json.style_version, 'gym_coach_avatar_v1')),\n  character_id: 'coach_v1',\n  strict_revision_validation: true,\n  dry_run: $json.dry_run === true,\n  asset_qc_stage: 'automatic_input_normalized_semantic_v5'\n} }];"
+      },
+      "position": [
+        -820,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-asset-qc-call-helper",
+      "name": "Run Automatic Asset QC and Promotion",
+      "parameters": {
+        "authentication": "none",
+        "contentType": "json",
+        "jsonBody": "={{ JSON.stringify({ row_id: $('Normalize Automatic Asset QC Input').first().json.row_id, run_id: $('Normalize Automatic Asset QC Input').first().json.run_id || '', storage_bucket: $('Normalize Automatic Asset QC Input').first().json.storage_bucket, project_object_prefix: $('Normalize Automatic Asset QC Input').first().json.project_object_prefix, image_generation_manifest_url: $('Normalize Automatic Asset QC Input').first().json.image_generation_manifest_url || '', image_generation_manifest_sha256: $('Normalize Automatic Asset QC Input').first().json.image_generation_manifest_sha256 || '', asset_manifest_url: $('Normalize Automatic Asset QC Input').first().json.asset_manifest_url, asset_manifest_sha256: $('Normalize Automatic Asset QC Input').first().json.asset_manifest_sha256, asset_requests_url: $('Normalize Automatic Asset QC Input').first().json.asset_requests_url, artifact_version: $('Normalize Automatic Asset QC Input').first().json.artifact_version, creative_revision_id: $('Normalize Automatic Asset QC Input').first().json.creative_revision_id, style_version: $('Normalize Automatic Asset QC Input').first().json.style_version, character_id: $('Normalize Automatic Asset QC Input').first().json.character_id, provider: $('Normalize Automatic Asset QC Input').first().json.provider || 'gemini_image', model: $('Normalize Automatic Asset QC Input').first().json.model || 'gemini-3.1-flash-image', image_size: $('Normalize Automatic Asset QC Input').first().json.image_size || '2K', max_regeneration_rounds: 15, min_quality_score: $('Normalize Automatic Asset QC Input').first().json.min_quality_score, allow_real_image_generation: true, allow_paid_fallback: $('Normalize Automatic Asset QC Input').first().json.allow_paid_fallback !== false, trusted_request_ids: $('Normalize Automatic Asset QC Input').first().json.trusted_request_ids, forced_reject_feedback_by_request_id: $('Normalize Automatic Asset QC Input').first().json.forced_reject_feedback_by_request_id, base_asset_lock_key: $('Normalize Automatic Asset QC Input').first().json.base_asset_lock_key || '', base_asset_lock_url: $('Normalize Automatic Asset QC Input').first().json.base_asset_lock_url || '', strict_revision_validation: true, dry_run: $('Normalize Automatic Asset QC Input').first().json.dry_run === true }) }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 120000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "http://channel2-visual-helper:8787/c2/asset-auto-qc-ensure"
+      },
+      "position": [
+        -560,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-asset-qc-ready",
+      "name": "Ready for Timeline?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-asset-ready-condition",
+              "leftValue": "={{ ($json.ready_for_timeline === true || $json.reference_preflight_complete === true) ? 'ready' : 'blocked' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "ready"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        -40,
+        20
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "alwaysOutputData": true,
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-assets-search-catalog",
+      "name": "Load Existing C2 Asset Catalog",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "operation": "search",
+        "options": {},
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "returnAll": true,
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "m5nmzzypc6fmqws"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        -40,
+        -120
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-assets-prepare-catalog",
+      "name": "Prepare Missing Asset Catalog Rows",
+      "parameters": {
+        "jsCode": "const promotion = $('Run Automatic Asset QC and Promotion').first().json;\nconst existingIds = new Set();\nfor (const item of $input.all()) {\n  const row = item.json || {};\n  const value = row.asset_id ?? row.fields?.asset_id;\n  if (value) existingIds.add(String(value));\n}\nconst missing = (promotion.approved_assets || []).filter(asset => !existingIds.has(String(asset.asset_uid || '')));\nif (!missing.length) return [{ json: { create_asset: false, missing_catalog_count: 0 } }];\nfunction catalogCrop(asset) {\n  if (asset.asset_type === 'prop') return 'object';\n  if (asset.asset_type === 'anatomy_insert') return 'insert';\n  if (asset.body_crop === 'full_body') return 'full_body';\n  if (String(asset.body_crop || '').includes('side')) return 'side';\n  return 'head_torso';\n}\nreturn missing.map(asset => ({ json: {\n  create_asset: true,\n  missing_catalog_count: missing.length,\n  asset_id: asset.asset_uid,\n  asset_type: asset.asset_type,\n  character_id: asset.character_id || '',\n  pose: asset.pose || '',\n  expression: asset.expression || '',\n  body_crop: catalogCrop(asset),\n  style_version: asset.style_version || 'gym_coach_avatar_v1',\n  prompt_version: asset.prompt_version || '',\n  minio_key: asset.minio_key,\n  transparent_bg: asset.transparent_bg === true,\n  approved: true,\n  quality_score: 1,\n  notes: JSON.stringify({ immutable:true, asset_uid:asset.asset_uid, semantic_asset_id:asset.semantic_asset_id, asset_version:asset.asset_version, requirement_id:asset.requirement_id, reuse_scope:asset.reuse_scope, row_id:asset.row_id, sha256:asset.sha256, width:asset.width, height:asset.height, content_bbox:asset.content_bbox, anchor:asset.anchor, safe_scale_range:asset.safe_scale_range, asset_lock_id:promotion.asset_lock_id, approved_by:asset.approved_by, approved_at:asset.approved_at })\n} }));"
+      },
+      "position": [
+        220,
+        -120
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-assets-needs-create",
+      "name": "Needs New Asset Catalog Rows?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-assets-create-condition",
+              "leftValue": "={{ $json.create_asset === true ? 'create' : 'skip' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "create"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        480,
+        -120
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-assets-create-catalog",
+      "name": "Create Immutable C2 Asset Records",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "asset_id",
+              "id": "asset_id",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "asset_type",
+              "id": "asset_type",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "character_id",
+              "id": "character_id",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "pose",
+              "id": "pose",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "expression",
+              "id": "expression",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "body_crop",
+              "id": "body_crop",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "style_version",
+              "id": "style_version",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "prompt_version",
+              "id": "prompt_version",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "minio_key",
+              "id": "minio_key",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "transparent_bg",
+              "id": "transparent_bg",
+              "readOnly": false,
+              "removed": false,
+              "type": "boolean"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "approved",
+              "id": "approved",
+              "readOnly": false,
+              "removed": false,
+              "type": "boolean"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "quality_score",
+              "id": "quality_score",
+              "readOnly": false,
+              "removed": false,
+              "type": "number"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "notes",
+              "id": "notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "approved": true,
+            "asset_id": "={{ $json.asset_id }}",
+            "asset_type": "={{ $json.asset_type }}",
+            "body_crop": "={{ $json.body_crop }}",
+            "character_id": "={{ $json.character_id }}",
+            "expression": "={{ $json.expression }}",
+            "minio_key": "={{ $json.minio_key }}",
+            "notes": "={{ $json.notes }}",
+            "pose": "={{ $json.pose }}",
+            "prompt_version": "={{ $json.prompt_version }}",
+            "quality_score": 1,
+            "style_version": "={{ $json.style_version }}",
+            "transparent_bg": "={{ $json.transparent_bg }}"
+          }
+        },
+        "operation": "create",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "m5nmzzypc6fmqws"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        740,
+        -240
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-assets-aggregate-created",
+      "name": "Aggregate Asset Catalog Creates",
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "position": [
+        980,
+        -240
+      ],
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-assets-restore-promotion",
+      "name": "Restore Asset Lock Output",
+      "parameters": {
+        "jsCode": "const promotion = $('Run Automatic Asset QC and Promotion').first().json;\nconst created = Array.isArray($json.data) ? $json.data.length : 0;\nreturn [{ json: { ...promotion, asset_catalog_records_created: created, asset_catalog_sync_complete: true } }];"
+      },
+      "position": [
+        1220,
+        -120
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-assets-mark-locked",
+      "name": "Mark C2 Idea Assets Locked",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "Assets Locked - Timeline Ready",
+            "review_notes": "={{ `Stage 6 complete. ${$json.approved_assets.length} immutable assets locked (${ $json.promoted_shared_count } shared, ${ $json.approved_row_specific_count } row-specific). Asset lock: ${$json.asset_lock_url}` }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        1480,
+        -120
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-assets-final",
+      "name": "Final Asset Lock Output",
+      "parameters": {
+        "jsCode": "const input = $('Normalize Automatic Asset QC Input').first().json;\nconst promotion = $('Restore Asset Lock Output').first().json;\nconst referencePreflight = promotion.reference_preflight_complete === true && promotion.ready_for_timeline !== true;\nreturn [{ json: {\n  ...input,\n  ...promotion,\n  ok: true,\n  manual_review_required: false,\n  final_stage: referencePreflight ? 'c2_reference_preflight_complete' : 'c2_assets_locked',\n  next_required_stage: referencePreflight ? 'image_generation' : 'timeline_builder'\n} }];"
+      },
+      "position": [
+        1720,
+        -120
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-assets-mark-blocked",
+      "name": "Mark C2 Asset QC Blocked",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "Automatic Asset QC Failed",
+            "review_notes": "={{ `Automatic Stage 6 failed after bounded regeneration attempts. No manual review is pending. Failed IDs: ${($json.failed_request_ids || []).join(', ')}` }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        -40,
+        180
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-assets-blocked-output",
+      "name": "Blocked Asset QC Output",
+      "parameters": {
+        "jsCode": "const result = $('Run Automatic Asset QC and Promotion').first().json;\nreturn [{ json: { ...result, ok: false, safe_stop: true, manual_review_required: false, final_stage: 'c2_automatic_asset_qc_failed', next_required_stage: 'automatic_run_failed' } }];"
+      },
+      "position": [
+        220,
+        180
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-asset-qc-note",
+      "name": "Stage 6 Contract",
+      "parameters": {
+        "color": 4,
+        "content": "Channel 2 automatic Stage 6. Technical and OpenAI vision QC use a minimum score of 0.72. Only rejected assets regenerate. The policy allows three prompt phases with five regenerations each; before phases two and three, each still-failing asset receives a materially rewritten prompt based on its QC history. Passing assets are retained, exhausted assets fail explicitly, and Channel 1 is never modified.\n\nFlow fallback is asynchronous and idempotent: a bounded helper call returns a controlled deferred state, this workflow waits two minutes, and then polls the same immutable jobs. Terminal provider failures still fail closed; QC is never bypassed.\n\nThe complete Stage 6 operation is an idempotent helper-owned asynchronous job. n8n ensure calls return within two minutes, wait two minutes while queued/running, and poll the same request signature. The original QC, regeneration, promotion, and output contracts remain unchanged.",
+        "height": 260,
+        "width": 860
+      },
+      "position": [
+        -1060,
+        -440
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-stage6-flow-deferred",
+      "name": "Flow Repair Still Pending?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-stage6-async-job-deferred-condition",
+              "leftValue": "={{ (['automatic_asset_qc_job_deferred','automatic_asset_qc_regeneration_deferred'].includes($json.status) && $json.retryable === true) ? 'pending' : 'done' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "pending"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        -300,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-stage6-flow-wait",
+      "name": "Wait Before Flow Repair Poll",
+      "parameters": {
+        "amount": 2,
+        "unit": "minutes"
+      },
+      "position": [
+        -40,
+        -140
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "webhookId": "c2-stage6-flow-repair-poll"
+    }
+  ],
+  "parentFolderId": "tWjotqvWUVfHzlr4",
+  "pinData": null,
+  "settings": {
+    "availableInMCP": false,
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "triggerCount": 0,
+  "updatedAt": "2026-07-28T20:49:15.87+00:00",
+  "versionCounter": 13,
+  "versionId": "5acd7486-bfd9-4cd0-a9d9-8b626c3cd02c"
+}

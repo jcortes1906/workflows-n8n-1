@@ -1,0 +1,891 @@
+{
+  "active": true,
+  "activeVersionId": "f7862c9c-aa7f-49c0-b2b2-8cd54ab47366",
+  "connections": {
+    "Exact Preview QC Passed?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Preview Ready",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Exact Preview Render Request Valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Preview Rendering",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Preview Ready": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Final Preview Render Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Preview Rendering": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Render C2 Preview",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Render Blocked": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Blocked Preview Render Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Preview QC Read Error": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Preview Render Input": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Preview Render Input Ready?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Render Request Read Error": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Renderer Error": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare C2 Preview Ready": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Preview Ready",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare C2 Render Blocked": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Preview Render Input Ready?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read Exact Preview Render Request",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read Exact Preview QC": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Validate Exact Preview QC",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Normalize Preview QC Read Error",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read Exact Preview Render Request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Validate Exact Preview Render Request",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Normalize Render Request Read Error",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Render C2 Preview": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Validate Renderer Response",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Normalize Renderer Error",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Renderer Response Contract Valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read Exact Preview QC",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Render Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Validate Exact Preview QC": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Exact Preview QC Passed?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Validate Exact Preview Render Request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Exact Preview Render Request Valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Validate Renderer Response": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Renderer Response Contract Valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize Preview Render Input",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-07-04T16:38:44.659+00:00",
+  "description": "Channel 2 Stage 8: exact immutable preview render request, private renderer call, versioned output and QC validation, and controlled NocoDB status updates.",
+  "id": "IAZMzlMKDTYwIGCV",
+  "isArchived": false,
+  "meta": null,
+  "name": "C2 RENDER subworkflow - STAGE 8",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "c2-render-trigger",
+      "name": "When Executed by Another Workflow",
+      "parameters": {},
+      "position": [
+        -1040,
+        0
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-render-normalize",
+      "name": "Normalize Preview Render Input",
+      "parameters": {
+        "jsCode": "function first(...values) {\n  for (const value of values) if (value !== undefined && value !== null && value !== '') return value;\n  return '';\n}\nconst input = { ...$json };\nconst rowId = String(first(input.row_id, input.source_row_id, '')).trim();\nconst bucket = String(first(input.storage_bucket, 'channel-2')).trim();\nconst renderRequestKey = String(first(input.render_request_key, '')).replace(/^\\/+/, '').trim();\nconst match = renderRequestKey.match(/^videos\\/row-([0-9]+)\\/30_timeline\\/render_request\\.preview\\.(beginning|middle|ending)\\.(v[0-9]{3})\\.json$/);\nconst blockers = [];\nif (!match) blockers.push('render_request_key_must_be_versioned_preview_gate');\nif (match && match[1] !== rowId) blockers.push('render_request_row_mismatch');\nif (bucket !== 'channel-2') blockers.push('channel_2_bucket_required');\nif (input.force_rerender === true) blockers.push('force_rerender_rejected_create_new_revision');\nreturn [{ json: {\n  ...input,\n  channel_id: 'channel-2', row_id: rowId, storage_bucket: bucket,\n  render_request_key: renderRequestKey,\n  preview_gate_label: match ? match[2] : '',\n  render_request_version: match ? match[3] : '',\n  render_call_allowed: blockers.length === 0,\n  blockers,\n  render_progress: blockers.length === 0 ? `Rendering ${match[2]} Preview Gate` : 'Render Blocked',\n  render_stage: 'input_normalized_bme_gate'\n} }];"
+      },
+      "position": [
+        -800,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-render-input-ready",
+      "name": "Preview Render Input Ready?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-render-input-ready-condition",
+              "leftValue": "={{ $json.render_call_allowed === true ? 'ready' : 'blocked' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "ready"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        -560,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-render-read-request",
+      "maxTries": 2,
+      "name": "Read Exact Preview Render Request",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "none",
+        "method": "GET",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        },
+        "url": "={{ `https://minio-api.jcortesn8n.cfd/${$json.storage_bucket}/${$json.render_request_key}` }}"
+      },
+      "position": [
+        -320,
+        -300
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "c2-render-validate-request",
+      "name": "Validate Exact Preview Render Request",
+      "parameters": {
+        "jsCode": "const input = $('Normalize Preview Render Input').first().json;\nconst request = $json || {};\nconst issues = [];\nif (request.schema_version !== 'c2_render_request.v2') issues.push('render_request_schema_mismatch');\nif (request.channel_id !== 'channel-2') issues.push('render_request_channel_mismatch');\nif (String(request.row_id || '') !== input.row_id) issues.push('render_request_row_mismatch');\nif (String(request.preview_gate_label || '') !== input.preview_gate_label) issues.push('preview_gate_label_mismatch');\nif (String(request.render_mode || '') !== `preview_gate_${input.preview_gate_label}`) issues.push('render_request_mode_mismatch');\nif (String(request.render_request_version || '') !== input.render_request_version) issues.push('render_request_version_mismatch');\nif (String(request.creative_revision_id || '') !== `row-${input.row_id}-cr-${input.render_request_version}`) issues.push('creative_revision_mismatch');\nconst signature = String(request.input_signature || '').trim().toLowerCase();\nif (!/^[a-f0-9]{64}$/.test(signature)) issues.push('render_request_input_signature_invalid');\nif (!/^[a-f0-9]{64}$/.test(String(request.asset_lock_sha256 || ''))) issues.push('asset_lock_hash_invalid');\nfor (const field of ['timeline_key', 'asset_lock_key', 'speech_map_key', 'voiceover_key']) {\n  const value = String(request[field] || '');\n  if (!value || /latest|current|candidate|\\/generated\\//i.test(value)) issues.push(`invalid_${field}`);\n}\nfor (const field of ['preview_1080p_key', 'preview_720p_key', 'qc_report_key']) {\n  const value = String((request.outputs || {})[field] || '');\n  if (!value || !value.includes(input.preview_gate_label) || !value.includes(input.render_request_version)) issues.push(`invalid_${field}`);\n}\nreturn [{ json: {\n  ...input, render_request: request, render_request_input_signature: signature,\n  creative_revision_id: request.creative_revision_id,\n  render_request_valid: issues.length === 0,\n  render_validation_errors: issues,\n  render_progress: issues.length === 0 ? `Rendering ${input.preview_gate_label} Preview Gate` : 'Render Blocked',\n  render_stage: 'exact_bme_render_request_validated'\n} }];"
+      },
+      "position": [
+        -80,
+        -300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-render-request-valid",
+      "name": "Exact Preview Render Request Valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-render-request-valid-condition",
+              "leftValue": "={{ $json.render_request_valid === true ? 'valid' : 'invalid' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "valid"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        160,
+        -300
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-render-normalize-request-error",
+      "name": "Normalize Render Request Read Error",
+      "parameters": {
+        "jsCode": "const input = $('Normalize Preview Render Input').first().json;\nconst raw = $json || {};\nconst error = raw.error || raw;\nconst status = Number(raw.statusCode || error.statusCode || error.httpCode || 0);\nconst message = String(error.message || error.description || error.detail || JSON.stringify(error)).slice(0, 1200);\nreturn [{ json: {\n  ...input,\n  render_request_valid: false,\n  render_error_status: status,\n  render_error: `Exact render request read failed: ${message}`,\n  render_validation_errors: [`render_request_read_http_${status || 'unknown'}`],\n  render_progress: 'Render Blocked',\n  render_stage: 'render_request_read_error'\n} }];"
+      },
+      "position": [
+        -80,
+        160
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-render-mark-running",
+      "maxTries": 2,
+      "name": "Mark C2 Preview Rendering",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "Rendering Preview",
+            "review_notes": "={{ `Stage 8 started. Immutable preview request ${$json.render_request_key} (${ $json.render_request_version }, signature ${$json.render_request_input_signature}).` }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        -320,
+        -120
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "c2-render-call-helper",
+      "name": "Render C2 Preview",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "none",
+        "contentType": "json",
+        "jsonBody": "={{ JSON.stringify({ storage_bucket: $('Validate Exact Preview Render Request').first().json.storage_bucket, render_request_key: $('Validate Exact Preview Render Request').first().json.render_request_key, force_rerender: false }) }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 900000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "http://channel2-render-helper:8790/c2/render-preview"
+      },
+      "position": [
+        -80,
+        -120
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-render-validate-response",
+      "name": "Validate Renderer Response",
+      "parameters": {
+        "jsCode": "const input = $('Validate Exact Preview Render Request').first().json;\nconst result = $json || {};\nconst issues = [];\nconst version = input.render_request_version;\nconst allowedStages = new Set(['preview_render_ready', 'preview_render_reused']);\nif (result.ok !== true) issues.push('renderer_ok_not_true');\nif (!allowedStages.has(String(result.render_stage || ''))) issues.push('unexpected_render_stage');\nif (String(result.render_request_key || '') !== input.render_request_key) issues.push('render_request_key_mismatch');\nif (String(result.render_request_version || '') !== version) issues.push('render_request_version_mismatch');\nif (String(result.render_request_input_signature || '') !== input.render_request_input_signature) issues.push('render_request_input_signature_mismatch');\nif (String(result.row_id || '') !== input.row_id) issues.push('row_id_mismatch');\nif (String(result.preview_gate_label || result.qc_report?.preview_gate_label || '') !== input.preview_gate_label) issues.push('preview_gate_label_mismatch');\nconst artifacts = [\n  ['preview_1080p_key', 'preview_1080p_url'],\n  ['preview_720p_key', 'preview_720p_url'],\n  ['qc_report_key', 'qc_report_url']\n];\nconst urlPrefix = `https://minio-api.jcortesn8n.cfd/${input.storage_bucket}/`;\nfor (const [keyField, urlField] of artifacts) {\n  const key = String(result[keyField] || '');\n  const url = String(result[urlField] || '');\n  if (!key || !key.includes(version) || key.includes('latest')) issues.push(`invalid_${keyField}`);\n  if (!url || url !== `${urlPrefix}${key}`) issues.push(`invalid_${urlField}`);\n}\nif (result.qc_report?.passed !== true) issues.push('renderer_qc_not_passed');\nreturn [{ json: {\n  ...input,\n  render_response: result,\n  render_response_contract_valid: issues.length === 0,\n  render_validation_errors: issues,\n  render_progress: issues.length === 0 ? 'Rendering Preview' : 'Render Blocked',\n  render_stage: 'renderer_response_validated'\n} }];"
+      },
+      "position": [
+        180,
+        -220
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-render-response-valid",
+      "name": "Renderer Response Contract Valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-render-response-valid-condition",
+              "leftValue": "={{ $json.render_response_contract_valid === true ? 'valid' : 'invalid' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "valid"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        420,
+        -220
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-render-read-qc",
+      "maxTries": 2,
+      "name": "Read Exact Preview QC",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "none",
+        "method": "GET",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        },
+        "url": "={{ $('Validate Renderer Response').first().json.render_response.qc_report_url }}"
+      },
+      "position": [
+        660,
+        -340
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "c2-render-validate-qc",
+      "name": "Validate Exact Preview QC",
+      "parameters": {
+        "jsCode": "const render = $('Validate Renderer Response').first().json;\nconst qc = $json || {};\nconst response = render.render_response || {};\nconst issues = [];\nif (qc.passed !== true) issues.push('exact_qc_not_passed');\nif (String(qc.preview_gate_label || '') !== render.preview_gate_label) issues.push('qc_preview_gate_label_mismatch');\nif (String(qc.creative_revision_id || '') !== String(render.creative_revision_id || '')) issues.push('qc_creative_revision_mismatch');\nif (String(qc.render_request_key || '') !== render.render_request_key) issues.push('qc_render_request_key_mismatch');\nif (String(qc.render_request_version || '') !== render.render_request_version) issues.push('qc_render_request_version_mismatch');\nif (String(qc.render_request_input_signature || '') !== render.render_request_input_signature) issues.push('qc_render_request_input_signature_mismatch');\nif (Number(qc.scene_count || 0) <= 0) issues.push('qc_scene_count_missing');\nconst qcOutputs = qc.outputs || {};\nfor (const field of ['preview_1080p_key', 'preview_720p_key', 'qc_report_key']) {\n  if (field === 'qc_report_key') continue;\n  if (String(qcOutputs[field] || '') !== String(response[field] || '')) issues.push(`qc_${field}_mismatch`);\n}\nreturn [{ json: {\n  ...render,\n  exact_qc_report: qc,\n  preview_qc_valid: issues.length === 0,\n  render_validation_errors: [...(render.render_validation_errors || []), ...issues],\n  render_progress: issues.length === 0 ? 'Preview QC Passed - Continuing Automatically' : 'Render Blocked',\n  render_stage: 'exact_qc_validated'\n} }];"
+      },
+      "position": [
+        900,
+        -340
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-render-qc-valid",
+      "name": "Exact Preview QC Passed?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-render-qc-valid-condition",
+              "leftValue": "={{ $json.preview_qc_valid === true ? 'passed' : 'failed' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "passed"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1140,
+        -340
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-render-normalize-helper-error",
+      "name": "Normalize Renderer Error",
+      "parameters": {
+        "jsCode": "const input = $('Validate Exact Preview Render Request').first().json;\nconst raw = $json || {};\nconst error = raw.error || raw;\nconst status = Number(raw.statusCode || error.statusCode || error.httpCode || 0);\nconst message = String(error.message || error.description || error.detail || JSON.stringify(error)).slice(0, 1200);\nconst inProgress = status === 409 || /already rendering|in progress/i.test(message);\nreturn [{ json: {\n  ...input,\n  render_response_contract_valid: false,\n  render_error_status: status,\n  render_error: message,\n  render_validation_errors: [`renderer_http_${status || 'unknown'}`],\n  render_progress: inProgress ? 'Render In Progress' : 'Render Blocked',\n  render_stage: inProgress ? 'renderer_in_progress' : 'renderer_error'\n} }];"
+      },
+      "position": [
+        180,
+        80
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-render-normalize-qc-error",
+      "name": "Normalize Preview QC Read Error",
+      "parameters": {
+        "jsCode": "const render = $('Validate Renderer Response').first().json;\nconst raw = $json || {};\nconst error = raw.error || raw;\nconst status = Number(raw.statusCode || error.statusCode || error.httpCode || 0);\nconst message = String(error.message || error.description || error.detail || JSON.stringify(error)).slice(0, 1200);\nreturn [{ json: {\n  ...render,\n  preview_qc_valid: false,\n  render_error_status: status,\n  render_error: `Exact preview QC read failed: ${message}`,\n  render_validation_errors: [...(render.render_validation_errors || []), `qc_read_http_${status || 'unknown'}`],\n  render_progress: 'Render Blocked',\n  render_stage: 'qc_read_error'\n} }];"
+      },
+      "position": [
+        900,
+        -80
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-render-ready-state",
+      "name": "Prepare C2 Preview Ready",
+      "parameters": {
+        "jsCode": "const base = $json;\nconst response = base.render_response || {};\nconst qc = base.exact_qc_report || {};\nconst request = base.render_request && typeof base.render_request === 'object' ? base.render_request : {};\nconst clean = value => String(value || '').trim().replace(/^\\/+/, '');\nconst contract = {\n  asset_lock_key: clean(request.asset_lock_key || base.asset_lock_key),\n  speech_map_key: clean(request.speech_map_key || base.speech_map_key),\n  voiceover_key: clean(request.voiceover_key || base.voiceover_key),\n};\nconst dependencyErrors = [];\nfor (const [field, value] of Object.entries(contract)) if (!value) dependencyErrors.push(`missing_${field}`);\nfor (const field of Object.keys(contract)) {\n  const top = clean(base[field]);\n  const nested = clean(request[field]);\n  if (top && nested && top !== nested) dependencyErrors.push(`${field}_contract_mismatch`);\n}\nif (dependencyErrors.length) throw new Error(`Stage 8 dependency contract failed: ${dependencyErrors.join(' | ')}`);\nconst reused = response.reused_existing_render === true;\nconst note = `Stage 8 ${reused ? 'reused' : 'rendered'} preview ${base.render_request_version}. 1080p: ${response.preview_1080p_url}. 720p: ${response.preview_720p_url}. QC: ${response.qc_report_url}. Preview QC passed; full production continues automatically.`;\nreturn [{ json: {\n  ...base,\n  ...contract,\n  dependency_contract_valid: true,\n  schema_version: 'c2_render_preview_subworkflow_output.v2',\n  ok: true,\n  safe_stop: false,\n  final_stage: 'c2_preview_render_ready',\n  render_status: reused ? 'preview_render_cached' : 'preview_render_passed',\n  progress: 'Preview QC Passed - Continuing Automatically',\n  review_note: note,\n  preview_1080p_url: response.preview_1080p_url,\n  preview_720p_url: response.preview_720p_url,\n  qc_report_key: response.qc_report_key,\n  qc_report_url: response.qc_report_url,\n  qc_report: qc,\n  reused_existing_render: reused,\n  preview_gate_label: base.preview_gate_label,\n  creative_revision_id: base.creative_revision_id,\n  next_required_stage: 'preview_gate_aggregation'\n} }];"
+      },
+      "position": [
+        1380,
+        -460
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-render-blocked-state",
+      "name": "Prepare C2 Render Blocked",
+      "parameters": {
+        "jsCode": "const base = $json || {};\nconst reasons = [];\nif (Array.isArray(base.blockers)) reasons.push(...base.blockers);\nif (Array.isArray(base.render_validation_errors)) reasons.push(...base.render_validation_errors);\nif (base.render_error) reasons.push(base.render_error);\nconst uniqueReasons = [...new Set(reasons.map(value => String(value || '').trim()).filter(Boolean))];\nconst inProgress = base.render_progress === 'Render In Progress';\nconst progress = inProgress ? 'Render In Progress' : 'Render Blocked';\nconst note = `Stage 8 ${inProgress ? 'is still rendering' : 'stopped safely'}. ${uniqueReasons.join(' | ') || 'No valid render response was returned.'}`.slice(0, 1800);\nreturn [{ json: {\n  ...base,\n  schema_version: 'c2_render_preview_subworkflow_output.v1',\n  ok: false,\n  safe_stop: true,\n  final_stage: inProgress ? 'c2_preview_render_in_progress' : 'c2_preview_render_blocked',\n  render_status: inProgress ? 'preview_render_in_progress' : 'preview_render_failed_blocked',\n  progress,\n  review_note: note,\n  retryable: inProgress || [0, 408, 429, 500, 502, 503, 504].includes(Number(base.render_error_status || 0)),\n  next_required_stage: inProgress ? 'await_preview_render' : 'fix_preview_render',\n  blockers: uniqueReasons\n} }];"
+      },
+      "position": [
+        1380,
+        20
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-render-mark-ready",
+      "maxTries": 2,
+      "name": "Mark C2 Preview Ready",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "={{ $json.progress }}",
+            "review_notes": "={{ $json.review_note }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        1620,
+        -460
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4,
+      "waitBetweenTries": 2000
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-render-mark-blocked",
+      "maxTries": 2,
+      "name": "Mark C2 Render Blocked",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "={{ $json.progress }}",
+            "review_notes": "={{ $json.review_note }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        1620,
+        20
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "c2-render-final",
+      "name": "Final Preview Render Output",
+      "parameters": {
+        "jsCode": "const state = $('Prepare C2 Preview Ready').first().json;\nreturn [{ json: { ...state, nocodb_updated: true } }];"
+      },
+      "position": [
+        1860,
+        -460
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-render-blocked-output",
+      "name": "Blocked Preview Render Output",
+      "parameters": {
+        "jsCode": "const state = $('Prepare C2 Render Blocked').first().json;\nreturn [{ json: { ...state, nocodb_updated: true } }];"
+      },
+      "position": [
+        1860,
+        20
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-render-note",
+      "name": "Stage 8 Contract",
+      "parameters": {
+        "color": 4,
+        "content": "Channel 2 Stage 8 only.\n\nConsumes exactly one versioned preview render request from Stage 7. It never discovers latest paths, rebuilds a timeline, selects assets, or invokes Channel 1. The private renderer is the idempotency authority.\n\nThe workflow marks rendering before the call, validates the renderer response and re-reads the exact versioned QC report. Only a passing QC moves the row automatically to the final-render request stage. All expected failures return ok=false and safe_stop=true.",
+        "height": 290,
+        "width": 1050
+      },
+      "position": [
+        -1040,
+        -560
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "parentFolderId": "tWjotqvWUVfHzlr4",
+  "pinData": {},
+  "settings": {
+    "availableInMCP": false,
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "triggerCount": 0,
+  "updatedAt": "2026-07-20T03:53:21.365+00:00",
+  "versionCounter": 6,
+  "versionId": "f7862c9c-aa7f-49c0-b2b2-8cd54ab47366"
+}

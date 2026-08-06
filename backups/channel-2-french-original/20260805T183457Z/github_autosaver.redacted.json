@@ -1,0 +1,727 @@
+{
+  "diagnosis": {
+    "active": false,
+    "active_version_id": null,
+    "known_config_mismatch": "Config assigns repo.owner; GitHub nodes read repo_owner."
+  },
+  "referencing_workflows": [],
+  "workflow": {
+    "active": false,
+    "activeVersionId": null,
+    "connections": {
+      "Check Status": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Same file - Do nothing",
+              "type": "main"
+            }
+          ],
+          [
+            {
+              "index": 0,
+              "node": "File is different",
+              "type": "main"
+            }
+          ],
+          [
+            {
+              "index": 0,
+              "node": "File is new",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Config": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Get file data",
+              "type": "main"
+            },
+            {
+              "index": 1,
+              "node": "Merge Items",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Create new file": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Return",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Create sub path": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Check Status",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Edit existing file": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Return",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Execute Workflow": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Loop Over Items",
+              "type": "main"
+            }
+          ],
+          [
+            {
+              "index": 0,
+              "node": "Loop Over Items",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Execute Workflow Trigger": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Config",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "File is different": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Edit existing file",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "File is new": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Create new file",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Get File": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Merge Items",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Get file data": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "If file too large",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "If file too large": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Get File",
+              "type": "main"
+            }
+          ],
+          [
+            {
+              "index": 0,
+              "node": "Merge Items",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Loop Over Items": {
+        "main": [
+          [],
+          [
+            {
+              "index": 0,
+              "node": "Execute Workflow",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Merge Items": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "isDiffOrNew",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "On clicking 'execute'": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "n8n",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Same file - Do nothing": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Return",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Schedule Trigger": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "n8n",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "isDiffOrNew": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Create sub path",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "n8n": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Loop Over Items",
+              "type": "main"
+            }
+          ]
+        ]
+      }
+    },
+    "createdAt": "2026-06-15T21:06:11.447+00:00",
+    "description": null,
+    "id": "51saAvtJ9c31T3sv",
+    "isArchived": false,
+    "meta": null,
+    "name": "Backup Workflow (Github)",
+    "nodeGroups": [],
+    "nodes": [
+      {
+        "id": "341e34c3-8db1-4510-a4eb-41d038d84f5e",
+        "name": "On clicking 'execute'",
+        "parameters": {},
+        "position": [
+          480,
+          80
+        ],
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1
+      },
+      {
+        "id": "d8c1043f-5a28-4123-93c3-ec148c95dcee",
+        "name": "Sticky Note",
+        "parameters": {
+          "color": 6,
+          "content": "## Subworkflow",
+          "height": 731.7039821513649,
+          "width": 1910.7813046051347
+        },
+        "position": [
+          0,
+          464
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "50443e10-44e0-4953-b76d-e02d843af93e",
+        "name": "Execute Workflow Trigger",
+        "parameters": {},
+        "position": [
+          32,
+          848
+        ],
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1
+      },
+      {
+        "id": "60e25981-2ee6-4c3a-b87b-9d9c94628b0b",
+        "name": "n8n",
+        "parameters": {
+          "filters": {},
+          "requestOptions": {}
+        },
+        "position": [
+          672,
+          192
+        ],
+        "type": "n8n-nodes-base.n8n",
+        "typeVersion": 1
+      },
+      {
+        "id": "f1a44345-c899-4438-b07c-81733c730dd0",
+        "name": "Return",
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "8d513345-6484-431f-afb7-7cf045c90f4f",
+                "name": "Done",
+                "type": "boolean",
+                "value": true
+              }
+            ]
+          },
+          "options": {}
+        },
+        "position": [
+          1728,
+          672
+        ],
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.3
+      },
+      {
+        "id": "6e3b9191-797b-4ea4-a8c9-5e2cd1084b3d",
+        "name": "Get File",
+        "parameters": {
+          "options": {},
+          "url": "={{ $json.download_url }}"
+        },
+        "position": [
+          688,
+          544
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2
+      },
+      {
+        "id": "5a875340-f1a7-4cec-8b54-84190650c938",
+        "name": "If file too large",
+        "parameters": {
+          "conditions": {
+            "combinator": "and",
+            "conditions": [
+              {
+                "id": "45ce825e-9fa6-430c-8931-9aaf22c42585",
+                "leftValue": "={{ $json.content }}",
+                "operator": {
+                  "operation": "empty",
+                  "singleValue": true,
+                  "type": "string"
+                },
+                "rightValue": ""
+              },
+              {
+                "id": "9619a55f-7fb1-4f24-b1a7-7aeb82365806",
+                "leftValue": "={{ $json.error }}",
+                "operator": {
+                  "operation": "notExists",
+                  "singleValue": true,
+                  "type": "string"
+                },
+                "rightValue": ""
+              }
+            ],
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 1
+            }
+          },
+          "options": {}
+        },
+        "position": [
+          448,
+          560
+        ],
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2
+      },
+      {
+        "id": "7e2a087e-de52-46b9-9ea3-f238c3e2f3ba",
+        "name": "Merge Items",
+        "parameters": {},
+        "position": [
+          448,
+          832
+        ],
+        "type": "n8n-nodes-base.merge",
+        "typeVersion": 2
+      },
+      {
+        "id": "d540ef6a-ce66-4adc-a5c2-68b5f7814b61",
+        "name": "isDiffOrNew",
+        "parameters": {
+          "jsCode": "const orderJsonKeys = (jsonObj) => {\n  const ordered = {};\n  Object.keys(jsonObj).sort().forEach(key => {\n    ordered[key] = jsonObj[key];\n  });\n  return ordered;\n}\n\n// Check if file returned with content\nif (Object.keys($input.all()[0].json).includes(\"content\")) {\n  // Decode base64 content and parse JSON\n  const origWorkflow = JSON.parse(Buffer.from($input.all()[0].json.content, 'base64').toString());\n  const n8nWorkflow = $input.all()[1].json;\n  \n  // Order JSON objects\n  const orderedOriginal = orderJsonKeys(origWorkflow);\n  const orderedActual = orderJsonKeys(n8nWorkflow);\n\n  // Determine difference\n  if (JSON.stringify(orderedOriginal) === JSON.stringify(orderedActual)) {\n    $input.all()[0].json.github_status = \"same\";\n  } else {\n    $input.all()[0].json.github_status = \"different\";\n    $input.all()[0].json.n8n_data_stringy = JSON.stringify(orderedActual, null, 2);\n  }\n  $input.all()[0].json.content_decoded = orderedOriginal;\n// No file returned / new workflow\n} else if (Object.keys($input.all()[0].json).includes(\"data\")) {\n  const origWorkflow = JSON.parse($input.all()[0].json.data);\n  const n8nWorkflow = $input.all()[1].json;\n  \n  // Order JSON objects\n  const orderedOriginal = orderJsonKeys(origWorkflow);\n  const orderedActual = orderJsonKeys(n8nWorkflow);\n\n  // Determine difference\n  if (JSON.stringify(orderedOriginal) === JSON.stringify(orderedActual)) {\n    $input.all()[0].json.github_status = \"same\";\n  } else {\n    $input.all()[0].json.github_status = \"different\";\n    $input.all()[0].json.n8n_data_stringy = JSON.stringify(orderedActual, null, 2);\n  }\n  $input.all()[0].json.content_decoded = orderedOriginal;\n\n} else {\n  // Order JSON object\n  const n8nWorkflow = $input.all()[1].json;\n  const orderedActual = orderJsonKeys(n8nWorkflow);\n  \n  // Proper formatting\n  $input.all()[0].json.github_status = \"new\";\n  $input.all()[0].json.n8n_data_stringy = JSON.stringify(orderedActual, null, 2);\n}\n\n// Return items\nreturn $input.all();\n"
+        },
+        "position": [
+          640,
+          832
+        ],
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 1
+      },
+      {
+        "id": "070475e0-2d60-4dbb-8a15-4725b17d4f22",
+        "name": "Check Status",
+        "parameters": {
+          "dataType": "string",
+          "rules": {
+            "rules": [
+              {
+                "value2": "same"
+              },
+              {
+                "output": 1,
+                "value2": "different"
+              },
+              {
+                "output": 2,
+                "value2": "new"
+              }
+            ]
+          },
+          "value1": "={{$json.github_status}}"
+        },
+        "position": [
+          1040,
+          832
+        ],
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 1
+      },
+      {
+        "id": "bc3d1b8a-865e-40d7-8cdc-1794f91d0e64",
+        "name": "Same file - Do nothing",
+        "parameters": {},
+        "position": [
+          1264,
+          672
+        ],
+        "type": "n8n-nodes-base.noOp",
+        "typeVersion": 1
+      },
+      {
+        "id": "bce1dc67-8b0f-4d98-adbf-da2cef331246",
+        "name": "File is different",
+        "parameters": {},
+        "position": [
+          1264,
+          832
+        ],
+        "type": "n8n-nodes-base.noOp",
+        "typeVersion": 1
+      },
+      {
+        "id": "298df99d-5011-424b-b640-0b7603817f0a",
+        "name": "File is new",
+        "parameters": {},
+        "position": [
+          1264,
+          1024
+        ],
+        "type": "n8n-nodes-base.noOp",
+        "typeVersion": 1
+      },
+      {
+        "credentials": "[REDACTED]",
+        "id": "c938ad76-dc05-4e6b-9a6a-dc534a654a76",
+        "name": "Create new file",
+        "parameters": {
+          "commitMessage": "={{$('Execute Workflow Trigger').first().json.name}} ({{$json.github_status}})",
+          "fileContent": "={{$('isDiffOrNew').item.json[\"n8n_data_stringy\"]}}",
+          "filePath": "={{ $('Config').first().item.repo_path }}{{ $json.subPath }}{{$('Execute Workflow Trigger').first().json.id}}.json",
+          "owner": {
+            "__rl": true,
+            "mode": "",
+            "value": "={{ $('Config').first().item.repo_owner }}"
+          },
+          "repository": {
+            "__rl": true,
+            "mode": "",
+            "value": "={{ $('Config').first().item.repo_name }}"
+          },
+          "resource": "file"
+        },
+        "position": [
+          1488,
+          1024
+        ],
+        "type": "n8n-nodes-base.github",
+        "typeVersion": 1,
+        "webhookId": "03e03d3d-6514-4659-93b9-dbf3da6fddbb"
+      },
+      {
+        "credentials": "[REDACTED]",
+        "id": "53ab8c74-a15f-4123-9738-ebc883dbf289",
+        "name": "Edit existing file",
+        "parameters": {
+          "commitMessage": "={{$('Execute Workflow Trigger').first().json.name}} ({{$json.github_status}})",
+          "fileContent": "={{$('isDiffOrNew').item.json[\"n8n_data_stringy\"]}}",
+          "filePath": "={{ $('Config').first().item.repo_path }}{{ $json.subPath }}{{$('Execute Workflow Trigger').first().json.id}}.json",
+          "operation": "edit",
+          "owner": {
+            "__rl": true,
+            "mode": "",
+            "value": "={{ $('Config').first().item.repo_owner }}"
+          },
+          "repository": {
+            "__rl": true,
+            "mode": "",
+            "value": "={{ $('Config').first().item.repo_name }}"
+          },
+          "resource": "file"
+        },
+        "position": [
+          1488,
+          832
+        ],
+        "type": "n8n-nodes-base.github",
+        "typeVersion": 1,
+        "webhookId": "5f157698-b6b0-4442-8302-2bba441e7173"
+      },
+      {
+        "id": "ce3b2e3a-edc4-41fc-828d-63b5c3685a7d",
+        "name": "Loop Over Items",
+        "parameters": {
+          "options": {}
+        },
+        "position": [
+          880,
+          192
+        ],
+        "type": "n8n-nodes-base.splitInBatches",
+        "typeVersion": 3
+      },
+      {
+        "id": "b7e00994-3db0-46bc-93c7-51908143c75b",
+        "name": "Schedule Trigger",
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "triggerAtHour": 1,
+                "triggerAtMinute": 33
+              }
+            ]
+          }
+        },
+        "position": [
+          480,
+          288
+        ],
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2
+      },
+      {
+        "id": "77fb0880-d8cd-44d4-8ffe-923bb6c48650",
+        "name": "Create sub path",
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "dae43d3b-56e5-4098-b602-862ebf5cd073",
+                "name": "subPath",
+                "type": "string",
+                "value": "={{ $('Execute Workflow Trigger').first().json.createdAt.split('-')[0] }}/{{ $('Execute Workflow Trigger').first().json.createdAt.split('-')[1] }}/"
+              }
+            ]
+          },
+          "includeOtherFields": true,
+          "options": {}
+        },
+        "position": [
+          848,
+          832
+        ],
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.3
+      },
+      {
+        "id": "2881bc32-c55c-40b5-b87f-162e551a5c6a",
+        "name": "Sticky Note1",
+        "parameters": {
+          "color": 4,
+          "content": "## Backup to GitHub \nThis workflow will backup all instance workflows to GitHub every 24 hours.\n\nThe files are saved into folders using `YYYY/MM/` for the directory path and `ID.json` for the filename.\n\nThe Repo Owner, Repo Name and Main folder are set using the **Variables** feature but can be replaced with the `Config` node in the subworkflow. \n\nThe workflow runs calls itself to help reduce memory usage, Once the workflow has completed it will send an optional notification to Slack.\n\n### Time to Run\nTested with 1423 workflows on `1.44.1` it took under 30 minutes for the first run and under 12 minutes once the initial run is complete.",
+          "height": 417,
+          "width": 385
+        },
+        "position": [
+          0,
+          0
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "18237a3a-16ee-448a-9244-a68fc824b400",
+        "name": "Sticky Note2",
+        "parameters": {
+          "color": 7,
+          "content": "## Main workflow loop",
+          "height": 432,
+          "width": 825
+        },
+        "position": [
+          448,
+          0
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "8d88ff56-4280-459a-945a-ca2d2325ae6b",
+        "name": "Execute Workflow",
+        "onError": "continueErrorOutput",
+        "parameters": {
+          "mode": "each",
+          "options": {},
+          "workflowId": "={{ $workflow.id }}"
+        },
+        "position": [
+          1104,
+          208
+        ],
+        "type": "n8n-nodes-base.executeWorkflow",
+        "typeVersion": 1
+      },
+      {
+        "alwaysOutputData": true,
+        "continueOnFail": true,
+        "credentials": "[REDACTED]",
+        "id": "8f1430b7-201d-4d99-b4a3-f4b173f48a53",
+        "name": "Get file data",
+        "parameters": {
+          "additionalParameters": {},
+          "asBinaryProperty": false,
+          "filePath": "={{ $('Config').first().item.repo_path }}{{ $('Execute Workflow Trigger').first().json.createdAt.split('-')[0] }}/{{ $('Execute Workflow Trigger').first().json.createdAt.split('-')[1] }}/{{$json.id}}.json",
+          "operation": "get",
+          "owner": {
+            "__rl": true,
+            "mode": "",
+            "value": "={{ $('Config').first().item.repo_owner }}"
+          },
+          "repository": {
+            "__rl": true,
+            "mode": "",
+            "value": "={{ $('Config').first().item.repo_name }}"
+          },
+          "resource": "file"
+        },
+        "position": [
+          272,
+          560
+        ],
+        "type": "n8n-nodes-base.github",
+        "typeVersion": 1,
+        "webhookId": "0fa0b5f9-51a0-431d-bf87-096c202b6569"
+      },
+      {
+        "id": "22ec00dd-e1ba-408c-a091-05bb6d5472ab",
+        "name": "Config",
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "8f6d1741-772f-462a-811f-4c334185e4f0",
+                "name": "repo.owner",
+                "type": "string",
+                "value": "=jcortes1906"
+              },
+              {
+                "id": "8cac215c-4fd7-422f-9fd2-6b2d1e5e0383",
+                "name": "repo_name",
+                "type": "string",
+                "value": "=workflows-n8n-1"
+              },
+              {
+                "id": "eee305e9-4164-462a-86bd-80f0d58a31ae",
+                "name": "repo_path",
+                "type": "string",
+                "value": "=workflows/"
+              }
+            ]
+          },
+          "includeOtherFields": true,
+          "options": {}
+        },
+        "position": [
+          176,
+          848
+        ],
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4
+      }
+    ],
+    "parentFolderId": null,
+    "pinData": {},
+    "settings": {
+      "availableInMCP": false,
+      "binaryMode": "separate",
+      "executionOrder": "v1"
+    },
+    "sourceWorkflowId": null,
+    "staticData": null,
+    "triggerCount": 0,
+    "updatedAt": "2026-06-15T21:24:12.462+00:00",
+    "versionCounter": 15,
+    "versionId": "0f56eaab-1e24-4568-a129-04004b5ff20b"
+  }
+}

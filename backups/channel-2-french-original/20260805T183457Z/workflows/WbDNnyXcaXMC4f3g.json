@@ -1,0 +1,129 @@
+{
+  "active": true,
+  "activeVersionId": "323abaf5-b5ae-4f4c-baa1-3bd461f409f9",
+  "connections": {
+    "Call C2 Visual Planner Helper": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize C2 Visual Planner Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize C2 Visual Planner Input": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Call C2 Visual Planner Helper",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize C2 Visual Planner Input",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-07-04T16:37:44.613+00:00",
+  "description": null,
+  "id": "WbDNnyXcaXMC4f3g",
+  "isArchived": false,
+  "meta": null,
+  "name": "C2 VISUAL PLANNER subworkflow - STAGE 3",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "c2-visual-trigger",
+      "name": "When Executed by Another Workflow",
+      "parameters": {},
+      "position": [
+        -700,
+        0
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-visual-normalize",
+      "name": "Normalize C2 Visual Planner Input",
+      "parameters": {
+        "jsCode": "function first(...values) {\n  for (const value of values) if (value !== undefined && value !== null && value !== '') return value;\n  return '';\n}\nconst rowId = String(first($json.row_id, $json.source_row_id, $json.Id, $json.id, '')).trim();\nif (!/^[0-9]+$/.test(rowId)) throw new Error('C2 visual planning requires a numeric row_id.');\nconst bucket = String(first($json.storage_bucket, 'channel-2')).trim();\nif (bucket !== 'channel-2') throw new Error('C2 visual planning can only use channel-2.');\nconst prefix = String(first($json.project_object_prefix, `videos/row-${rowId}`)).replace(/^\\/+|\\/+$/g, '');\nconst requestedVersion = String(first($json.visual_plan_version, $json.artifact_version, '')).trim();\nif (requestedVersion && !/^v[0-9]{3}$/.test(requestedVersion)) throw new Error('Invalid requested visual plan version.');\nreturn [{ json: {\n  ...$json,\n  channel_id: 'channel-2',\n  language: 'fr',\n  row_id: rowId,\n  storage_bucket: bucket,\n  project_object_prefix: prefix,\n  script_manifest_url: first($json.script_manifest_url, `https://minio-api.jcortesn8n.cfd/${bucket}/${prefix}/10_script/script_manifest.json`),\n  voiceover_manifest_url: first($json.voiceover_manifest_url, `https://minio-api.jcortesn8n.cfd/${bucket}/${prefix}/20_voiceover/voiceover_manifest.json`),\n  style_version: String(first($json.style_version, 'gym_coach_avatar_v1')),\n  style_bible_key: 'shared/style/style-bible.v6.json',\n  style_bible_url: '',\n  target_resolution: '1920x1080',\n  max_scene_seconds: Number(first($json.max_scene_seconds, 7)),\n  min_scene_seconds: Number(first($json.min_scene_seconds, 3.5)),\n  use_openai_planner: true,\n  planner_mode: 'chapter_director_v6_canonical_asset_identity',\n  planner_preview_only: false,\n  force_replan: $json.force_replan === true,\n  insert_title_cards: true,\n  title_card_duration_seconds: Number(first($json.title_card_duration_seconds, 2.5)),\n  visual_plan_version: requestedVersion,\n  creative_revision_id: String(first($json.creative_revision_id, '')),\n  strict_revision_validation: true,\n  revision_id: String(first($json.revision_id, '')),\n  feedback_version: String(first($json.feedback_version, '')),\n  visual_stage: 'input_normalized_canonical_identity_v8'\n} }];"
+      },
+      "position": [
+        -420,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-visual-call-helper",
+      "name": "Call C2 Visual Planner Helper",
+      "parameters": {
+        "authentication": "none",
+        "contentType": "json",
+        "jsonBody": "={{ JSON.stringify({ row_id: String($json.row_id), run_id: String($json.run_id || ''), storage_bucket: $json.storage_bucket, project_object_prefix: $json.project_object_prefix, script_manifest_url: $json.script_manifest_url, voiceover_manifest_url: $json.voiceover_manifest_url, style_version: $json.style_version, style_bible_key: $json.style_bible_key, target_resolution: '1920x1080', max_scene_seconds: Number($json.max_scene_seconds), min_scene_seconds: Number($json.min_scene_seconds), use_openai_planner: true, planner_mode: 'chapter_director_v6_canonical_asset_identity', planner_preview_only: false, force_replan: $json.force_replan === true, insert_title_cards: true, title_card_duration_seconds: Number($json.title_card_duration_seconds), visual_plan_version: $json.visual_plan_version || '', creative_revision_id: $json.creative_revision_id || '', strict_revision_validation: true, revision_id: $json.revision_id || '', feedback_version: $json.feedback_version || '' }) }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 43200000
+        },
+        "provideSslCertificates": false,
+        "sendBody": true,
+        "sendHeaders": false,
+        "sendQuery": false,
+        "specifyBody": "json",
+        "url": "http://channel2-visual-helper:8787/c2/visual-plan"
+      },
+      "position": [
+        -120,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-visual-normalize-output",
+      "name": "Normalize C2 Visual Planner Output",
+      "parameters": {
+        "jsCode": "const input = $('Normalize C2 Visual Planner Input').first().json;\nconst body = { ...$json };\nif (body.ok !== true) throw new Error('C2 visual planner helper failed: ' + JSON.stringify(body.detail || body).slice(0, 1600));\nconst plan = body.visual_plan || {};\nconst version = String(body.visual_plan_version || body.artifact_version || plan.visual_plan_version || '');\nconst revision = String(body.creative_revision_id || plan.creative_revision_id || '');\nconst expectedRevision = `row-${input.row_id}-cr-${version}`;\nconst issues = [];\nif (plan.schema_version !== 'c2_visual_plan_v8_canonical_asset_identity') issues.push('visual_plan_schema_mismatch');\nif (!/^v[0-9]{3}$/.test(version)) issues.push('visual_plan_version_invalid');\nif (revision !== expectedRevision) issues.push('creative_revision_mismatch');\nif (!new RegExp(`^videos/row-${input.row_id}/30_timeline/visual_plan\\\\.${version}\\\\.json$`).test(String(body.visual_plan_key || ''))) issues.push('visual_plan_key_invalid');\nif (!/^[a-f0-9]{64}$/i.test(String(body.visual_plan_sha256 || ''))) issues.push('visual_plan_hash_invalid');\nif (plan?.planner?.fallback_used === true || plan?.planner?.production_eligible !== true) issues.push('non_production_plan');\nif (plan?.planner?.mode !== 'c2_chapter_director_v6_canonical_asset_identity') issues.push('planner_contract_mismatch');\nfor (const key of ['text_policy_qa', 'visual_dynamics_qa', 'visual_balance_qa', 'visual_renderability_qa', 'asset_identity_qa']) {\n  if (plan?.[key]?.passed !== true) issues.push(`${key}_failed`);\n}\nif (issues.length) throw new Error(`C2 visual plan v8 canonical identity contract failed: ${issues.join(' | ')}`);\nreturn [{ json: {\n  ...input,\n  ...body,\n  artifact_version: version,\n  visual_plan_version: version,\n  creative_revision_id: revision,\n  strict_revision_validation: true,\n  ok: true,\n  visual_stage: 'visual_plan_ready',\n  next_required_stage: 'asset_resolver'\n} }];"
+      },
+      "position": [
+        180,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    }
+  ],
+  "parentFolderId": "tWjotqvWUVfHzlr4",
+  "pinData": {},
+  "settings": {
+    "availableInMCP": false,
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "triggerCount": 0,
+  "updatedAt": "2026-07-17T03:00:20.674+00:00",
+  "versionCounter": 10,
+  "versionId": "323abaf5-b5ae-4f4c-baa1-3bd461f409f9"
+}

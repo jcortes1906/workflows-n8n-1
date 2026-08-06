@@ -1,0 +1,129 @@
+{
+  "active": true,
+  "activeVersionId": "aac6ce82-84e0-475a-bebc-88767f5b111e",
+  "connections": {
+    "Call C2 Asset Resolver Helper": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize C2 Asset Resolver Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize C2 Asset Resolver Input": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Call C2 Asset Resolver Helper",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize C2 Asset Resolver Input",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-07-04T16:38:04.269+00:00",
+  "description": null,
+  "id": "S466se89e0G1DSyG",
+  "isArchived": false,
+  "meta": null,
+  "name": "C2 ASSET RESOLVER subworkflow - STAGE 4",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "c2-assets-trigger",
+      "name": "When Executed by Another Workflow",
+      "parameters": {},
+      "position": [
+        -700,
+        0
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-assets-normalize",
+      "name": "Normalize C2 Asset Resolver Input",
+      "parameters": {
+        "jsCode": "function first(...values) {\n  for (const value of values) if (value !== undefined && value !== null && value !== '') return value;\n  return '';\n}\nconst rowId = String(first($json.row_id, $json.source_row_id, '')).trim();\nconst bucket = String(first($json.storage_bucket, 'channel-2')).trim();\nconst prefix = String(first($json.project_object_prefix, `videos/row-${rowId}`)).replace(/^\\/+|\\/+$/g, '');\nconst version = String(first($json.artifact_version, $json.visual_plan_version, '')).trim();\nconst revision = String(first($json.creative_revision_id, '')).trim();\nconst visualPlanKey = String(first($json.visual_plan_key, '')).replace(/^\\/+/, '');\nconst visualPlanHash = String(first($json.visual_plan_sha256, '')).replace(/^sha256:/, '').toLowerCase();\nconst issues = [];\nif (!/^[0-9]+$/.test(rowId)) issues.push('invalid_row_id');\nif (bucket !== 'channel-2') issues.push('channel_2_bucket_required');\nif (!/^v[0-9]{3}$/.test(version)) issues.push('artifact_version_invalid');\nif (revision !== `row-${rowId}-cr-${version}`) issues.push('creative_revision_invalid');\nif (!new RegExp(`^videos/row-${rowId}/30_timeline/visual_plan\\\\.${version}\\\\.json$`).test(visualPlanKey)) issues.push('visual_plan_key_invalid');\nif (!/^[a-f0-9]{64}$/.test(visualPlanHash)) issues.push('visual_plan_hash_invalid');\nif (issues.length) throw new Error(`C2 asset resolver immutable input failed: ${issues.join(' | ')}`);\nreturn [{ json: {\n  ...$json,\n  channel_id: 'channel-2', row_id: rowId, storage_bucket: bucket, project_object_prefix: prefix,\n  artifact_version: version, creative_revision_id: revision,\n  visual_plan_key: visualPlanKey,\n  visual_plan_url: `https://minio-api.jcortesn8n.cfd/${bucket}/${visualPlanKey}`,\n  visual_plan_sha256: visualPlanHash,\n  style_version: String(first($json.style_version, 'gym_coach_avatar_v1')),\n  character_id: 'coach_v1',\n  base_avatar_key: 'shared/assets/avatar/coach_v1/base/coach_v1_full_body_reference_smoothed_v2.png',\n  style_anchor_key: 'shared/assets/avatar/coach_v1/base/coach_v1_style_reference_smoothed_v2.png',\n  reference_library_key: 'shared/assets/avatar/coach_v1/reference-library.v1.json',\n  base_asset_lock_key: String(first($json.base_asset_lock_key, '')),\n  base_asset_lock_url: String(first($json.base_asset_lock_url, '')),\n  strict_revision_validation: true,\n  asset_stage: 'input_normalized_semantic_resolver_v5'\n} }];"
+      },
+      "position": [
+        -420,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-assets-call-helper",
+      "name": "Call C2 Asset Resolver Helper",
+      "parameters": {
+        "authentication": "none",
+        "contentType": "json",
+        "jsonBody": "={{ JSON.stringify({ row_id: String($json.row_id), run_id: String($json.run_id || ''), storage_bucket: $json.storage_bucket, project_object_prefix: $json.project_object_prefix, visual_plan_url: $json.visual_plan_url, visual_plan_key: $json.visual_plan_key, visual_plan_sha256: $json.visual_plan_sha256, creative_revision_id: $json.creative_revision_id, style_version: $json.style_version, character_id: $json.character_id, base_avatar_key: $json.base_avatar_key, style_anchor_key: $json.style_anchor_key, reference_library_key: $json.reference_library_key, artifact_version: $json.artifact_version, base_asset_lock_key: $json.base_asset_lock_key || '', base_asset_lock_url: $json.base_asset_lock_url || '', fail_when_missing: false, strict_revision_validation: true }) }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 7200000
+        },
+        "provideSslCertificates": false,
+        "sendBody": true,
+        "sendHeaders": false,
+        "sendQuery": false,
+        "specifyBody": "json",
+        "url": "http://channel2-visual-helper:8787/c2/asset-resolve"
+      },
+      "position": [
+        -120,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-assets-output",
+      "name": "Normalize C2 Asset Resolver Output",
+      "parameters": {
+        "jsCode": "const input = $('Normalize C2 Asset Resolver Input').first().json;\nconst body = { ...$json };\nif (body.ok !== true) throw new Error('C2 asset resolver helper failed: ' + JSON.stringify(body.detail || body).slice(0, 1600));\nconst manifest = body.asset_manifest || {};\nconst issues = [];\nif (body.creative_revision_id !== input.creative_revision_id) issues.push('creative_revision_mismatch');\nif (body.visual_plan_key !== input.visual_plan_key) issues.push('visual_plan_key_mismatch');\nif (String(body.visual_plan_sha256 || '').replace(/^sha256:/, '') !== input.visual_plan_sha256) issues.push('visual_plan_hash_mismatch');\nif (!new RegExp(`^videos/row-${input.row_id}/25_assets/asset_manifest\\\\.${input.artifact_version}\\\\.json$`).test(String(body.asset_manifest_key || ''))) issues.push('asset_manifest_key_invalid');\nif (!/^[a-f0-9]{64}$/i.test(String(body.asset_manifest_sha256 || ''))) issues.push('asset_manifest_hash_invalid');\nif (manifest?.semantic_fidelity_qa?.passed !== true) issues.push('resolver_semantic_fidelity_failed');\nif (issues.length) throw new Error(`C2 asset resolver output contract failed: ${issues.join(' | ')}`);\nreturn [{ json: {\n  ...input, ...body, ok: true, strict_revision_validation: true,\n  next_required_stage: Number(body.missing_asset_request_count || 0) > 0 ? 'image_generation' : 'asset_qc'\n} }];"
+      },
+      "position": [
+        180,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    }
+  ],
+  "parentFolderId": "tWjotqvWUVfHzlr4",
+  "pinData": {},
+  "settings": {
+    "availableInMCP": false,
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "triggerCount": 0,
+  "updatedAt": "2026-07-17T02:27:10.735+00:00",
+  "versionCounter": 6,
+  "versionId": "aac6ce82-84e0-475a-bebc-88767f5b111e"
+}

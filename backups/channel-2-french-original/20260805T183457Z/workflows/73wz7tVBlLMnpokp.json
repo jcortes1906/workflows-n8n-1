@@ -1,0 +1,416 @@
+{
+  "active": true,
+  "activeVersionId": "9a9e4a24-e903-4e27-9e33-07e8c8cd74c0",
+  "connections": {
+    "Call C2 Image Generation Helper": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Image Provider Pending?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Check Image Provider Job Status": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Flow Job Completed?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Flow Job Completed?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Call C2 Image Generation Helper",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Provider Poll Finished?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Image Provider Pending?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Update C2 Image Provider Status",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Normalize C2 Image Generation Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize C2 Image Generation Input": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Call C2 Image Generation Helper",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Provider Poll Finished?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize C2 Image Generation Output",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Wait Before Image Provider Poll",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Update C2 Image Provider Status": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Wait Before Image Provider Poll",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Wait Before Image Provider Poll": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Check Image Provider Job Status",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize C2 Image Generation Input",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-07-04T16:38:23.723+00:00",
+  "description": null,
+  "id": "73wz7tVBlLMnpokp",
+  "isArchived": false,
+  "meta": null,
+  "name": "C2 IMAGE GENERATION subworkflow - STAGE 5",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "c2-image-trigger",
+      "name": "When Executed by Another Workflow",
+      "parameters": {},
+      "position": [
+        -700,
+        0
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-image-normalize",
+      "name": "Normalize C2 Image Generation Input",
+      "parameters": {
+        "jsCode": "function first(...values) {\n  for (const value of values) if (value !== undefined && value !== null && value !== '') return value;\n  return '';\n}\nconst rowId = String(first($json.row_id, $json.source_row_id, '')).trim();\nconst bucket = String(first($json.storage_bucket, 'channel-2')).trim();\nconst prefix = String(first($json.project_object_prefix, `videos/row-${rowId}`)).replace(/^\\/+|\\/+$/g, '');\nconst version = String(first($json.artifact_version, '')).trim();\nconst revision = String(first($json.creative_revision_id, '')).trim();\nconst manifestKey = String(first($json.asset_manifest_key, '')).replace(/^\\/+/, '');\nconst manifestHash = String(first($json.asset_manifest_sha256, '')).replace(/^sha256:/, '').toLowerCase();\nconst requestedMode = String(first(\n  $json.stage5_image_provider_mode,\n  $json.image_provider_mode,\n  'gemini_batch'\n)).trim();\nconst allowedModes = new Set(['gemini_batch', 'flow_ui_canary']);\nconst issues = [];\nif (!/^[0-9]+$/.test(rowId)) issues.push('invalid_row_id');\nif (bucket !== 'channel-2') issues.push('channel_2_bucket_required');\nif (!/^v[0-9]{3}$/.test(version)) issues.push('artifact_version_invalid');\nif (revision !== `row-${rowId}-cr-${version}`) issues.push('creative_revision_invalid');\nif (!new RegExp(`^videos/row-${rowId}/25_assets/asset_manifest\\\\.${version}\\\\.json$`).test(manifestKey)) issues.push('asset_manifest_key_invalid');\nif (!/^[a-f0-9]{64}$/.test(manifestHash)) issues.push('asset_manifest_hash_invalid');\nif (!allowedModes.has(requestedMode)) issues.push('unsupported_image_provider_mode');\nif ($json.force_regenerate === true) issues.push('selective_regeneration_must_use_qc_path');\nif (issues.length) throw new Error(`C2 image generation immutable input failed: ${issues.join(' | ')}`);\nconst providerMode = requestedMode === 'flow_ui_canary' ? 'flow_ui_canary' : 'gemini_batch';\nconst { asset_manifest: _manifest, asset_requests: _requests, processed_this_call: _processed, selected_requests: _selected, ...compact } = $json;\nreturn [{ json: {\n  ...compact,\n  channel_id: 'channel-2',\n  row_id: rowId,\n  storage_bucket: bucket,\n  project_object_prefix: prefix,\n  artifact_version: version,\n  creative_revision_id: revision,\n  asset_manifest_key: manifestKey,\n  asset_manifest_url: `https://minio-api.jcortesn8n.cfd/${bucket}/${manifestKey}`,\n  asset_manifest_sha256: manifestHash,\n  asset_requests_url: String(first(\n    $json.asset_requests_url,\n    `https://minio-api.jcortesn8n.cfd/${bucket}/${prefix}/25_assets/asset_requests.${version}.json`\n  )),\n  style_version: String(first($json.style_version, 'gym_coach_avatar_v1')),\n  provider: String(first($json.provider, 'gemini_image')),\n  image_provider_mode: providerMode,\n  model: String(first($json.model, 'gemini-3.1-flash-image')),\n  image_size: '2K',\n  max_assets: providerMode === 'flow_ui_canary'\n    ? Math.max(1, Math.min(2, Number(first($json.max_assets, 2))))\n    : 200,\n  allow_real_image_generation: true,\n  allow_paid_fallback: providerMode === 'gemini_batch' && $json.allow_paid_fallback !== false,\n  force_regenerate: false,\n  strict_revision_validation: true,\n  dry_run: $json.dry_run === true,\n  image_stage: `input_normalized_${providerMode}_v2`\n} }];"
+      },
+      "position": [
+        -420,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-image-call-helper",
+      "name": "Call C2 Image Generation Helper",
+      "parameters": {
+        "authentication": "none",
+        "contentType": "json",
+        "jsonBody": "={{ (() => {\n  const input = $('Normalize C2 Image Generation Input').first().json;\n  return JSON.stringify({\n    row_id: String(input.row_id),\n    run_id: String(input.run_id || ''),\n    storage_bucket: input.storage_bucket,\n    project_object_prefix: input.project_object_prefix,\n    asset_manifest_url: input.asset_manifest_url,\n    asset_manifest_sha256: input.asset_manifest_sha256,\n    asset_requests_url: input.asset_requests_url,\n    request_ids: Array.isArray(input.request_ids) ? input.request_ids : [],\n    artifact_version: input.artifact_version,\n    creative_revision_id: input.creative_revision_id,\n    style_version: input.style_version,\n    provider: input.provider,\n    image_provider_mode: input.image_provider_mode,\n    model: input.model,\n    image_size: input.image_size,\n    max_assets: input.image_provider_mode === 'flow_ui_canary'\n      ? Math.max(1, Math.min(2, Number(input.max_assets || 2)))\n      : 200,\n    allow_real_image_generation: true,\n    allow_paid_fallback: input.image_provider_mode === 'gemini_batch'\n      && input.allow_paid_fallback !== false,\n    force_regenerate: false,\n    gemini_batch_canary: false,\n    strict_revision_validation: true,\n    dry_run: input.dry_run === true\n  });\n})() }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 300000
+        },
+        "provideSslCertificates": false,
+        "sendBody": true,
+        "sendHeaders": false,
+        "sendQuery": false,
+        "specifyBody": "json",
+        "url": "={{ $('Normalize C2 Image Generation Input').first().json.image_provider_mode === 'flow_ui_canary' ? 'http://channel2-visual-helper:8787/c2/stage5/flow/ensure-job' : 'http://channel2-visual-helper:8787/c2/stage5/batch/ensure-job' }}"
+      },
+      "position": [
+        -100,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-image-flow-pending",
+      "name": "Image Provider Pending?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-image-provider-pending",
+              "leftValue": "={{ ['waiting_gemini_batch','waiting_gemini_batch_night_window','waiting_gemini_batch_row_turn','waiting_flow_ui_canary'].includes(String($json.image_stage || '')) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        180,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c2-image-flow-wait",
+      "name": "Wait Before Image Provider Poll",
+      "parameters": {
+        "amount": "={{ Math.max(15, Math.min(900, Number($json.retry_after_seconds || $('Call C2 Image Generation Helper').first().json.retry_after_seconds || 60))) }}",
+        "resume": "timeInterval",
+        "unit": "seconds"
+      },
+      "position": [
+        460,
+        -120
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "c2-image-flow-status",
+      "name": "Check Image Provider Job Status",
+      "parameters": {
+        "authentication": "none",
+        "method": "GET",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 300000
+        },
+        "sendBody": false,
+        "sendHeaders": false,
+        "sendQuery": false,
+        "url": "={{ (() => { const mode = $('Normalize C2 Image Generation Input').first().json.image_provider_mode; const initial = $('Call C2 Image Generation Helper').first().json; if (mode === 'flow_ui_canary') { const id = String($json.flow_job_id || $json.job_id || initial.flow_job_id || ''); return 'http://channel2-visual-helper:8787/c2/stage5/flow/job-status/' + encodeURIComponent(id); } const id = String($json.gemini_batch_group_id || initial.gemini_batch_group_id || ''); return 'http://channel2-visual-helper:8787/c2/stage5/batch/job-status/' + encodeURIComponent(id); })() }}"
+      },
+      "position": [
+        700,
+        -120
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-image-flow-completed",
+      "name": "Flow Job Completed?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-flow-job-completed",
+              "leftValue": "={{ $('Normalize C2 Image Generation Input').first().json.image_provider_mode === 'flow_ui_canary' && String($json.status || '') === 'completed' }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        940,
+        -120
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c2-image-flow-terminal",
+      "name": "Provider Poll Finished?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-provider-poll-finished",
+              "leftValue": "={{ (() => { const mode = $('Normalize C2 Image Generation Input').first().json.image_provider_mode; if (mode === 'flow_ui_canary') return $json.safe_stop === true || $json.ok === false || ['failed_terminal','cancelled'].includes(String($json.status || '')); return !['waiting_gemini_batch','waiting_gemini_batch_night_window','waiting_gemini_batch_row_turn'].includes(String($json.image_stage || '')); })() }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1180,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c2-image-output",
+      "name": "Normalize C2 Image Generation Output",
+      "parameters": {
+        "jsCode": "const input = $('Normalize C2 Image Generation Input').first().json;\nconst body = { ...$json };\nconst merged = { ...input, ...body, image_provider_mode: input.image_provider_mode };\nif (body.ok !== true) {\n  return [{ json: {\n    ...merged,\n    ok: false,\n    next_required_stage: 'image_generation'\n  } }];\n}\nreturn [{ json: {\n  ...merged,\n  ok: true,\n  next_required_stage: body.next_required_stage\n    || (body.remaining_generation_request_count > 0 ? 'image_generation' : 'asset_qc')\n} }];"
+      },
+      "position": [
+        1420,
+        120
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-image-update-provider-status-v1",
+      "name": "Update C2 Image Provider Status",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "={{ (() => { const initial = $('Call C2 Image Generation Helper').first().json; const counts = $json.gemini_batch_item_counts || initial.gemini_batch_item_counts || {}; if (Number(counts.budget_blocked || 0) > 0) return 'Gemini Quota Limit'; const stage = String($json.image_stage || initial.image_stage || ''); if (stage === 'waiting_gemini_batch_night_window') return 'Waiting for Gemini Night Window'; if (stage === 'waiting_gemini_batch_row_turn') return 'Waiting for Gemini Row Turn'; return 'Generating Images - Gemini Batch'; })() }}"
+          }
+        },
+        "id": "={{ $('Normalize C2 Image Generation Input').first().json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        420,
+        -280
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    }
+  ],
+  "parentFolderId": "tWjotqvWUVfHzlr4",
+  "pinData": {},
+  "settings": {
+    "availableInMCP": false,
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "triggerCount": 0,
+  "updatedAt": "2026-07-29T13:44:41.845+00:00",
+  "versionCounter": 20,
+  "versionId": "9a9e4a24-e903-4e27-9e33-07e8c8cd74c0"
+}

@@ -1,0 +1,360 @@
+{
+  "active": true,
+  "activeVersionId": "b40ac402-c550-4d41-8c49-aebcc99c3467",
+  "connections": {
+    "Build Full and Preview Timelines": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Ready for Preview Render?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Timeline Blocked": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Blocked Timeline Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Timeline Ready": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Final Timeline Builder Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Timeline Builder Input": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build Full and Preview Timelines",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Ready for Preview Render?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Timeline Ready",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Timeline Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize Timeline Builder Input",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-07-10T18:44:09.62+00:00",
+  "description": "Channel 2 Stage 7: deterministic full timeline, speech map, preview slice, and render request.",
+  "id": "c2TLb8Qm4Zp6Ks2W",
+  "isArchived": false,
+  "meta": null,
+  "name": "C2 TIMELINE BUILDER subworkflow - STAGE 7",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "c2-timeline-trigger",
+      "name": "When Executed by Another Workflow",
+      "parameters": {},
+      "position": [
+        -760,
+        0
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-timeline-normalize",
+      "name": "Normalize Timeline Builder Input",
+      "parameters": {
+        "jsCode": "function first(...values) {\n  for (const value of values) if (value !== undefined && value !== null && value !== '') return value;\n  return '';\n}\nconst rowId = String(first($json.row_id, $json.source_row_id, '')).trim();\nconst bucket = String(first($json.storage_bucket, 'channel-2')).trim();\nconst prefix = String(first($json.project_object_prefix, `videos/row-${rowId}`)).replace(/^\\/+|\\/+$/g, '');\nconst version = String(first($json.artifact_version, $json.visual_plan_version, '')).trim();\nconst revision = String(first($json.creative_revision_id, '')).trim();\nconst visualPlanKey = String(first($json.visual_plan_key, '')).replace(/^\\/+/, '');\nconst visualPlanHash = String(first($json.visual_plan_sha256, '')).replace(/^sha256:/, '').toLowerCase();\nconst assetLockKey = String(first($json.asset_lock_key, '')).replace(/^\\/+/, '');\nconst assetLockHash = String(first($json.asset_lock_sha256, '')).replace(/^sha256:/, '').toLowerCase();\nconst issues = [];\nif (!/^[0-9]+$/.test(rowId)) issues.push('invalid_row_id');\nif (bucket !== 'channel-2') issues.push('channel_2_bucket_required');\nif (!/^v[0-9]{3}$/.test(version)) issues.push('timeline_version_invalid');\nif (revision !== `row-${rowId}-cr-${version}`) issues.push('creative_revision_invalid');\nif (!new RegExp(`^videos/row-${rowId}/30_timeline/visual_plan\\\\.${version}\\\\.json$`).test(visualPlanKey)) issues.push('visual_plan_key_invalid');\nif (!new RegExp(`^videos/row-${rowId}/26_asset_lock/asset_lock\\\\.v[0-9]{3}\\\\.json$`).test(assetLockKey)) issues.push('asset_lock_key_invalid');\nif (!/^[a-f0-9]{64}$/.test(visualPlanHash)) issues.push('visual_plan_hash_invalid');\nif (!/^[a-f0-9]{64}$/.test(assetLockHash)) issues.push('asset_lock_hash_invalid');\nif (issues.length) throw new Error(`C2 timeline immutable input failed: ${issues.join(' | ')}`);\nreturn [{ json: {\n  ...$json,\n  channel_id: 'channel-2', row_id: rowId, storage_bucket: bucket, project_object_prefix: prefix,\n  artifact_version: version, timeline_version: version, preview_render_version: version,\n  creative_revision_id: revision,\n  script_manifest_url: first($json.script_manifest_url, `https://minio-api.jcortesn8n.cfd/${bucket}/${prefix}/10_script/script_manifest.json`),\n  voiceover_manifest_url: first($json.voiceover_manifest_url, `https://minio-api.jcortesn8n.cfd/${bucket}/${prefix}/20_voiceover/voiceover_manifest.json`),\n  visual_plan_key: visualPlanKey,\n  visual_plan_url: `https://minio-api.jcortesn8n.cfd/${bucket}/${visualPlanKey}`,\n  visual_plan_sha256: visualPlanHash,\n  asset_lock_key: assetLockKey,\n  asset_lock_sha256: assetLockHash,\n  style_bible_key: 'shared/style/style-bible.v6.json',\n  sfx_catalog_key: 'shared/audio/sfx_catalog.v2.json',\n  preview_mode: 'beginning_middle_ending_gates',\n  preview_min_seconds: 60,\n  preview_max_seconds: 90,\n  target_resolution: '1920x1080', fps: 30,\n  deterministic_seed: `channel-2:row-${rowId}:${version}`,\n  strict_revision_validation: true,\n  dry_run: $json.dry_run === true,\n  asset_lock_version: (assetLockKey.match(/asset_lock\\.(v[0-9]{3})\\.json$/) || [])[1] || '',\n  timeline_stage: 'input_normalized_structural_layout_v8'\n} }];"
+      },
+      "position": [
+        -500,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-timeline-call-helper",
+      "name": "Build Full and Preview Timelines",
+      "parameters": {
+        "authentication": "none",
+        "contentType": "json",
+        "jsonBody": "={{ JSON.stringify({ row_id: String($json.row_id), run_id: String($json.run_id || ''), storage_bucket: $json.storage_bucket, project_object_prefix: $json.project_object_prefix, script_manifest_url: $json.script_manifest_url, voiceover_manifest_url: $json.voiceover_manifest_url, visual_plan_url: $json.visual_plan_url, visual_plan_key: $json.visual_plan_key, visual_plan_sha256: $json.visual_plan_sha256, asset_lock_key: $json.asset_lock_key, asset_lock_sha256: $json.asset_lock_sha256, creative_revision_id: $json.creative_revision_id, style_bible_key: $json.style_bible_key, sfx_catalog_key: $json.sfx_catalog_key, preview_mode: $json.preview_mode, preview_min_seconds: Number($json.preview_min_seconds), preview_max_seconds: Number($json.preview_max_seconds), target_resolution: $json.target_resolution, fps: Number($json.fps), deterministic_seed: $json.deterministic_seed, timeline_version: $json.timeline_version, preview_render_version: $json.preview_render_version, strict_revision_validation: true, dry_run: $json.dry_run === true }) }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 7200000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "http://channel2-visual-helper:8787/c2/timeline-build"
+      },
+      "position": [
+        -220,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-timeline-ready",
+      "name": "Ready for Preview Render?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-timeline-ready-condition",
+              "leftValue": "={{ $json.ready_for_preview_render === true ? 'ready' : 'blocked' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "ready"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        40,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-timeline-mark-ready",
+      "name": "Mark C2 Timeline Ready",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "Timeline Ready - Preview Pending",
+            "review_notes": "={{ `Stage 7 complete. Full timeline ${$json.full_duration_seconds}s; hook + first chapter preview ${$json.preview_duration_seconds}s. Render request: ${$json.render_request_url}` }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        300,
+        -120
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-timeline-final",
+      "name": "Final Timeline Builder Output",
+      "parameters": {
+        "jsCode": "const input = $('Normalize Timeline Builder Input').first().json;\nconst timeline = $('Build Full and Preview Timelines').first().json;\nconst clean = value => String(value || '').trim().replace(/^\\/+/, '');\nconst assetLockKey = clean(timeline.asset_lock_key || input.asset_lock_key);\nconst voiceoverKey = clean(timeline.voiceover_key);\nconst dependencyErrors = [];\nif (!assetLockKey) dependencyErrors.push('missing_asset_lock_key');\nif (!voiceoverKey) dependencyErrors.push('missing_voiceover_key');\nif (clean(timeline.asset_lock_key) && clean(input.asset_lock_key) && clean(timeline.asset_lock_key) !== clean(input.asset_lock_key)) dependencyErrors.push('asset_lock_key_contract_mismatch');\nif (dependencyErrors.length) throw new Error(`Stage 7 dependency contract failed: ${dependencyErrors.join(' | ')}`);\nreturn [{ json: {\n  ...input,\n  ...timeline,\n  asset_lock_key: assetLockKey,\n  asset_lock_url: timeline.asset_lock_url || `https://minio-api.jcortesn8n.cfd/${input.storage_bucket}/${assetLockKey}`,\n  voiceover_manifest_key: clean(timeline.voiceover_manifest_key || `${input.project_object_prefix}/20_voiceover/voiceover_manifest.json`),\n  voiceover_manifest_url: timeline.voiceover_manifest_url || input.voiceover_manifest_url,\n  voiceover_key: voiceoverKey,\n  voiceover_url: timeline.voiceover_url || `https://minio-api.jcortesn8n.cfd/${input.storage_bucket}/${voiceoverKey}`,\n  dependency_contract_valid: true,\n  ok: true,\n  final_stage: 'c2_timeline_ready_preview_pending',\n  next_required_stage: 'preview_render'\n} }];"
+      },
+      "position": [
+        560,
+        -120
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-timeline-mark-blocked",
+      "name": "Mark C2 Timeline Blocked",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "Timeline Blocked",
+            "review_notes": "={{ `Stage 7 blocked. ${($json.validation?.blockers || []).length} timeline blocker(s). Rendering was not started.` }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        300,
+        160
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-timeline-blocked-output",
+      "name": "Blocked Timeline Output",
+      "parameters": {
+        "jsCode": "const input = $('Normalize Timeline Builder Input').first().json;\nconst timeline = $('Build Full and Preview Timelines').first().json;\nreturn [{ json: { ...input, ...timeline, ok: false, final_stage: 'c2_timeline_blocked', next_required_stage: 'fix_timeline_blockers' } }];"
+      },
+      "position": [
+        560,
+        160
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-timeline-note",
+      "name": "Stage 7 Contract",
+      "parameters": {
+        "color": 4,
+        "content": "Channel 2 Stage 7 only.\n\nConsumes the exact immutable asset_lock key plus script, voiceover, visual plan, style bible, and optional SFX catalog. Produces a full versioned timeline, speech map, 60-90 second hook/first-chapter preview timeline, and preview render request.\n\nTitle cards are real silence scenes. Candidate paths and mutable latest pointers are rejected. Channel 1 is not modified.",
+        "height": 250,
+        "width": 850
+      },
+      "position": [
+        -760,
+        -420
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "parentFolderId": "tWjotqvWUVfHzlr4",
+  "pinData": null,
+  "settings": {
+    "availableInMCP": false,
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "triggerCount": 0,
+  "updatedAt": "2026-07-17T03:00:20.674+00:00",
+  "versionCounter": 10,
+  "versionId": "b40ac402-c550-4d41-8c49-aebcc99c3467"
+}

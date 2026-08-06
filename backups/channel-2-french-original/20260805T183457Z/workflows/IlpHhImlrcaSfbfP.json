@@ -1,0 +1,3199 @@
+{
+  "active": true,
+  "activeVersionId": "789f6250-8914-4120-9b3c-9061f347274f",
+  "connections": {
+    "Advance C2 Image Batch": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Image Batch Limit OK?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Aggregate C2 Preview Gates": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Preview Render Succeeded?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "C2 Asset Manifest Ready?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Safe Image Batches",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "C2 Has Missing Assets?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Image Generation Batch",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Search C2 Rows for Downstream Turn",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "C2 Image Batch Limit OK?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Wait Between C2 Image Batches",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "C2 Image Batch Succeeded?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 More Images Required?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "C2 Lease Owned?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Create C2 Run Audit",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "C2 Lease Lost Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "C2 More Images Required?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Advance C2 Image Batch",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Search C2 Rows for Downstream Turn",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "C2 Publishing Package Retry Output": {
+      "main": []
+    },
+    "C2 Publishing Package Succeeded?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 One-Click Production Complete",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Publishing Package Retry Pending",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "C2 Reference Preflight Complete?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Resume C2 Images After Reference Preflight",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Timeline Builder",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "C2 Resource Settings": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Search C2 Video Ideas",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "C2 Script Output Ready?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Create C2 Script Record",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Script Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "C2 Script Record Created?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Restore Script Output Context",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Script Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "C2 Visual Dynamics Ready?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Asset Resolver",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "C2 Voiceover Output Ready?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Visual Planner V3",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Close C2 One-Click Run Complete": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Final C2 One-Click Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Close C2 Run Pre-Asset Failed": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Pre-Asset Pipeline Failed Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Close C2 Run Script Failed": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Script Failed Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Create C2 Run Audit": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Restore C2 Run Context",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Create C2 Script Record": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Script Record Created?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Script Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Earlier C2 Row Blocks Downstream?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Images Waiting Row Order",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Automatic Asset QC",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Evaluate Earlier C2 Row Gate": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Earlier C2 Row Blocks Downstream?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Asset Resolver": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Asset Manifest Ready?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Automatic Asset QC": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Automatic Asset QC Succeeded?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Automatic Asset QC Succeeded?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Reference Preflight Complete?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Final Request and Auto Approval": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Final Request and Auto Approval Succeeded?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Final Request and Auto Approval Succeeded?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Full Render",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Full Render": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Full Render Succeeded?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Full Render Succeeded?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Publishing Package Input",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Image Generation Batch": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Image Batch Succeeded?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Preview Render": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Aggregate C2 Preview Gates",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Preview Render Succeeded?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare C2 Final Request Input",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Publishing Package": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Publishing Package Succeeded?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Publishing Package Retry Pending",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Script Adaptation": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Script Output Ready?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Script Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Timeline Builder": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Timeline Builder Succeeded?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Timeline Builder Succeeded?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Expand C2 Preview Gates",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Visual Planner V3": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Visual Dynamics Ready?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute C2 Voiceover": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Voiceover Output Ready?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Pre-Asset Pipeline Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Expand C2 Preview Gates": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Preview Render",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Has Queued C2 Idea?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Idea Processing",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "No Queued Idea Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Manual C2 Production Trigger": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Resource Settings",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Idea Processing": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Settle C2 Lease",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Images Waiting Row Order": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Wait for Earlier C2 Row",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 One-Click Production Complete": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Close C2 One-Click Run Complete",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Pre-Asset Pipeline Failed": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Close C2 Run Pre-Asset Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Publishing Package Retry Pending": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Publishing Package Retry Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Script Failed": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Close C2 Run Script Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare C2 Automatic Asset QC": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Automatic Asset QC",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare C2 Final Request Input": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Final Request and Auto Approval",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare C2 Publishing Package Input": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Publishing Package",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare C2 Safe Image Batches": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Has Missing Assets?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Re-read C2 Lease Table": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Verify C2 Lease Ownership",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Restore C2 Run Context": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Script Adaptation",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Restore Script Output Context": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Voiceover",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Resume C2 Images After Reference Preflight": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Image Generation Batch",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Search C2 Rows for Downstream Turn": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Evaluate Earlier C2 Row Gate",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Search C2 Video Ideas": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Select Next Queued C2 Idea",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Select Next Queued C2 Idea": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Has Queued C2 Idea?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Settle C2 Lease": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Re-read C2 Lease Table",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Verify C2 Lease Ownership": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "C2 Lease Owned?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Wait Between C2 Image Batches": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute C2 Image Generation Batch",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Wait for Earlier C2 Row": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Search C2 Rows for Downstream Turn",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-07-04T16:33:49.225+00:00",
+  "description": null,
+  "id": "IlpHhImlrcaSfbfP",
+  "isArchived": false,
+  "meta": null,
+  "name": "C2 ONE-CLICK PRODUCTION ORGANIZER",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "c2-organizer-manual-trigger",
+      "name": "Manual C2 Production Trigger",
+      "parameters": {},
+      "position": [
+        -1300,
+        0
+      ],
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-organizer-settings",
+      "name": "C2 Resource Settings",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "base",
+              "name": "base_id",
+              "type": "string",
+              "value": "ptxk854g2oporrb"
+            },
+            {
+              "id": "workspace",
+              "name": "workspace_id",
+              "type": "string",
+              "value": "wgbla6gg"
+            },
+            {
+              "id": "ideas",
+              "name": "ideas_table_id",
+              "type": "string",
+              "value": "mtbwf80vx0rzfen"
+            },
+            {
+              "id": "runs",
+              "name": "runs_table_id",
+              "type": "string",
+              "value": "miat4sst9xpst2n"
+            },
+            {
+              "id": "scripts",
+              "name": "scripts_table_id",
+              "type": "string",
+              "value": "m1l7v8ho38u7otr"
+            },
+            {
+              "id": "bucket",
+              "name": "storage_bucket",
+              "type": "string",
+              "value": "channel-2"
+            },
+            {
+              "id": "videos",
+              "name": "videos_path",
+              "type": "string",
+              "value": "videos"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        -1080,
+        0
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-organizer-search-ideas",
+      "name": "Search C2 Video Ideas",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "operation": "search",
+        "options": {},
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.base_id }}"
+        },
+        "returnAll": true,
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.ideas_table_id }}"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.workspace_id }}"
+        }
+      },
+      "position": [
+        -840,
+        0
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-organizer-select-next",
+      "name": "Select Next Queued C2 Idea",
+      "parameters": {
+        "jsCode": "function value(row, ...names) {\n  for (const name of names) {\n    if (row && row[name] !== undefined && row[name] !== null && row[name] !== '') return row[name];\n    if (row && row.fields && row.fields[name] !== undefined && row.fields[name] !== null && row.fields[name] !== '') return row.fields[name];\n  }\n  return '';\n}\nfunction flattenRows(items) {\n  const rows = [];\n  for (const item of items) {\n    const json = item.json || {};\n    if (Array.isArray(json.data)) rows.push(...json.data);\n    else if (Array.isArray(json.list)) rows.push(...json.list);\n    else rows.push(json);\n  }\n  return rows.filter(row => row && Object.keys(row).length);\n}\nfunction normalizedProgress(row) {\n  return String(value(row, 'progress')).trim().toLowerCase();\n}\nfunction leaseIsStale(row) {\n  const note = String(value(row, 'review_notes'));\n  const explicit = note.match(/:UNTIL:([^\\s]+)/);\n  if (explicit) {\n    const expiry = Date.parse(explicit[1]);\n    if (Number.isFinite(expiry)) return expiry < Date.now();\n  }\n  const legacy = note.match(/c2-row-\\d+-(\\d{14})-/);\n  if (!legacy) return false;\n  const stamp = legacy[1];\n  const started = Date.UTC(\n    Number(stamp.slice(0,4)), Number(stamp.slice(4,6)) - 1, Number(stamp.slice(6,8)),\n    Number(stamp.slice(8,10)), Number(stamp.slice(10,12)), Number(stamp.slice(12,14))\n  );\n  return Number.isFinite(started) && started + 30 * 60 * 60 * 1000 < Date.now();\n}\nfunction isTerminalOrAvailable(progress) {\n  if (!progress || progress === 'queued') return true;\n  return /(?:blocked|failed|discard|published|ready to upload|publishing package ready|review required|approval required|not tested|gemini quota limit)/i.test(progress);\n}\nconst rows = flattenRows($input.all()).sort((a, b) => {\n  const left = Number(value(a, 'Id', 'id') || a.id_fields?.Id || Number.MAX_SAFE_INTEGER);\n  const right = Number(value(b, 'Id', 'id') || b.id_fields?.Id || Number.MAX_SAFE_INTEGER);\n  return left - right;\n});\nfunction isGeminiQueueWait(row) {\n  const progress = normalizedProgress(row);\n  return ['waiting for gemini night window','waiting for gemini row turn'].includes(progress)\n    && !leaseIsStale(row);\n}\nconst geminiQueueWaitRows = rows.filter(isGeminiQueueWait);\nconst busy = rows.find(row => {\n  const progress = normalizedProgress(row);\n  return progress !== 'queued' && !isTerminalOrAvailable(progress) && !leaseIsStale(row) && !isGeminiQueueWait(row);\n});\nif (busy) return [{ json: {\n  ok:false,\n  skip:true,\n  reason:'Channel 2 single-flight guard: a production is already active',\n  processing_row_id:String(value(busy,'Id','id') || busy.id_fields?.Id || ''),\n  processing_progress:String(value(busy,'progress')),\n  guard_version:'c2_provider_lanes_v1'\n} }];\n\nconst triggerInput = $('Manual C2 Production Trigger').first().json || {};\nconst requestedRowId = String(value(triggerInput, 'row_id', 'source_row_id')).trim();\nlet queued = null;\nif (requestedRowId) {\n  const requested = rows.find(row => String(value(row, 'Id', 'id') || row.id_fields?.Id || '') === requestedRowId);\n  if (!requested) return [{ json: { ok:false, skip:true, reason:`Requested Channel 2 row ${requestedRowId} does not exist`, guard_version:'c2_provider_lanes_v1' } }];\n  if (normalizedProgress(requested) !== 'queued' && !leaseIsStale(requested)) return [{ json: {\n    ok:false,\n    skip:true,\n    reason:`Requested Channel 2 row ${requestedRowId} is not Queued`,\n    requested_progress:String(value(requested,'progress')),\n    guard_version:'c2_provider_lanes_v1'\n  } }];\n  queued = requested;\n} else {\n  queued = rows.find(row => normalizedProgress(row) === 'queued');\n}\nif (!queued) return [{ json: { ok:false, skip:true, reason:'No Queued Channel 2 ideas found', scanned_rows:rows.length, guard_version:'c2_provider_lanes_v1' } }];\n\nconst rowId = String(value(queued, 'Id', 'id') || queued.id_fields?.Id || '').trim();\nif (!/^[0-9]+$/.test(rowId)) throw new Error('Queued Channel 2 idea has no valid numeric Id.');\nconst earlierGeminiWait = geminiQueueWaitRows.find(row => {\n  const waitingId = Number(value(row, 'Id', 'id') || row.id_fields?.Id || Number.MAX_SAFE_INTEGER);\n  return waitingId < Number(rowId);\n});\nconst stage5ProviderMode = 'gemini_batch';\nconst providerLane = 'gemini_batch';\nconst providerLaneReason = earlierGeminiWait\n  ? `queued_behind_earlier_gemini_row_${String(value(earlierGeminiWait,'Id','id') || earlierGeminiWait.id_fields?.Id || '')}`\n  : 'primary_gemini_batch_lane';\nconst now = new Date();\nconst stamp = now.toISOString().replace(/[-:.TZ]/g, '').slice(0, 14);\nconst entropy = Math.random().toString(36).slice(2, 10);\nconst runId = `c2-row-${rowId}-${stamp}-${entropy}`;\nconst leaseToken = `${runId}:${entropy}`;\nconst prefix = `videos/row-${rowId}`;\nconst title = value(queued, 'adapted_title_fr', 'video_title', 'title') || 'Untitled Channel 2 video';\nreturn [{ json: {\n  ...queued,\n  ok:true,\n  skip:false,\n  channel_id:'channel-2',\n  language:value(queued, 'language') || 'fr',\n  storage_bucket:'channel-2',\n  videos_path:'videos',\n  row_id:rowId,\n  source_row_id:rowId,\n  run_id:runId,\n  lease_token:leaseToken,\n  lease_note:`C2_LEASE:${leaseToken}:UNTIL:${new Date(now.getTime() + 30 * 60 * 60 * 1000).toISOString()}`,\n  lease_guard_version:'c2_provider_lanes_v1',\n  started_at:now.toISOString(),\n  video_title:title,\n  source_title_original:value(queued, 'source_title_original', 'reference_video_title_original'),\n  adapted_title_fr:value(queued, 'adapted_title_fr') || title,\n  reference_video_url:value(queued, 'reference_video_url'),\n  reference_video_id:value(queued, 'reference_video_id'),\n  reference_thumbnail_url:value(queued, 'reference_thumbnail_url'),\n  thumbnail_minio_key:value(queued, 'thumbnail_minio_key'),\n  thumbnail_public_url:value(queued, 'thumbnail_public_url'),\n  reference_script:value(queued, 'reference_script'),\n  adaptation_notes:value(queued, 'adaptation_notes'),\n  target_duration_seconds:600,\n  style_version:'gym_coach_avatar_v1',\n  style_bible_key:'shared/style/style-bible.v6.json',\n  planner_mode:'chapter_director_v6_canonical_asset_identity',\n  strict_revision_validation:true,\n  stage5_image_provider_mode:stage5ProviderMode,\n  provider_lane:providerLane,\n  provider_lane_reason:providerLaneReason,\n  blocked_by_earlier_row_id:earlierGeminiWait\n    ? String(value(earlierGeminiWait,'Id','id') || earlierGeminiWait.id_fields?.Id || '')\n    : '',\n  provider_lane_version:'c2_provider_lanes_v2_serial_gemini_night',\n  visual_plan_version:'',\n  artifact_version:'',\n  project_object_prefix:prefix,\n  project_minio_prefix:`s3://channel-2/${prefix}`,\n  target:{ resolution:'1920x1080', fps:30, duration_target_seconds:600, preview:true },\n  workflow_stage:'organizer_selected_queued_idea_stage1'\n} }];"
+      },
+      "position": [
+        -580,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-organizer-has-queued",
+      "name": "Has Queued C2 Idea?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "runcheck",
+              "leftValue": "={{ $json.skip ? \"skip\" : \"run\" }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "run"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        -320,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-organizer-no-queued",
+      "name": "No Queued Idea Output",
+      "parameters": {
+        "jsCode": "return [{ json: { ...$json, final_stage: 'c2_organizer_noop' } }];"
+      },
+      "position": [
+        -60,
+        260
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-organizer-update-processing",
+      "name": "Mark C2 Idea Processing",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "minio_prefix",
+              "id": "minio_prefix",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "target_duration_seconds",
+              "id": "target_duration_seconds",
+              "readOnly": false,
+              "removed": false,
+              "type": "number"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "style_version",
+              "id": "style_version",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "minio_prefix": "={{ $(\"Select Next Queued C2 Idea\").first().json.project_object_prefix }}",
+            "progress": "Processing",
+            "review_notes": "={{ $(\"Select Next Queued C2 Idea\").first().json.lease_note }}",
+            "style_version": "gym_coach_avatar_v1",
+            "target_duration_seconds": "={{ $(\"Select Next Queued C2 Idea\").first().json.target_duration_seconds }}"
+          }
+        },
+        "id": "={{ $(\"Select Next Queued C2 Idea\").first().json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        -60,
+        0
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-organizer-create-run",
+      "name": "Create C2 Run Audit",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "run_id",
+              "id": "run_id",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "video_idea_id",
+              "id": "video_idea_id",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "status",
+              "id": "status",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "project_object_prefix",
+              "id": "project_object_prefix",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "started_at",
+              "id": "started_at",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "project_object_prefix": "={{ $(\"Select Next Queued C2 Idea\").first().json.project_object_prefix }}",
+            "run_id": "={{ $(\"Select Next Queued C2 Idea\").first().json.run_id }}",
+            "started_at": "={{ $(\"Select Next Queued C2 Idea\").first().json.started_at }}",
+            "status": "Script Planning",
+            "video_idea_id": "={{ Number($(\"Select Next Queued C2 Idea\").first().json.row_id) }}"
+          }
+        },
+        "operation": "create",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "miat4sst9xpst2n"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        200,
+        0
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-organizer-restore-context",
+      "name": "Restore C2 Run Context",
+      "parameters": {
+        "jsCode": "const base = $('Select Next Queued C2 Idea').first().json; const runAudit = $('Create C2 Run Audit').first().json; return [{ json: { ...base, run_audit_record: runAudit, workflow_stage: 'c2_run_audit_created_stage1' } }];"
+      },
+      "position": [
+        460,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-organizer-execute-script",
+      "maxTries": 2,
+      "name": "Execute C2 Script Adaptation",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "workflowId": "PGDwkZBrtKKFeGri"
+      },
+      "position": [
+        720,
+        0
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "waitBetweenTries": 30000
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-organizer-create-script",
+      "name": "Create C2 Script Record",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "video_idea_id",
+              "id": "video_idea_id",
+              "readOnly": false,
+              "removed": false,
+              "type": "number"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "run_id",
+              "id": "run_id",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "script_manifest_key",
+              "id": "script_manifest_key",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "script_text",
+              "id": "script_text",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "chapter_count",
+              "id": "chapter_count",
+              "readOnly": false,
+              "removed": false,
+              "type": "number"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "approved",
+              "id": "approved",
+              "readOnly": false,
+              "removed": false,
+              "type": "boolean"
+            }
+          ],
+          "value": {
+            "approved": false,
+            "chapter_count": "={{ $json.chapter_count }}",
+            "run_id": "={{ $json.run_id }}",
+            "script_manifest_key": "={{ $json.script_manifest_key }}",
+            "script_text": "={{ $json.script_text }}",
+            "video_idea_id": "={{ Number($json.row_id) }}"
+          }
+        },
+        "operation": "create",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "m1l7v8ho38u7otr"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        980,
+        0
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-organizer-restore-after-script-record",
+      "name": "Restore Script Output Context",
+      "parameters": {
+        "jsCode": "const script = $('Execute C2 Script Adaptation').first().json; const scriptRecord = $('Create C2 Script Record').first().json; return [{ json: { ...script, script_record: scriptRecord, workflow_stage: 'script_record_created_stage1' } }];"
+      },
+      "position": [
+        1240,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-organizer-note",
+      "name": "C2 One-Click Production Notes",
+      "parameters": {
+        "color": 4,
+        "content": "Channel 2 one-click production: Script -> Voiceover -> Visual Plan -> Assets -> automatic visual QC/regeneration -> immutable lock -> timeline -> preview QC -> automatic final approval -> full render -> metadata, captions, thumbnail and Publisher package. No manual review gate. Bounded failures stop as errors. Channel 1 is read-only.",
+        "height": 300,
+        "width": 820
+      },
+      "position": [
+        -1300,
+        -460
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-reread-lease-table-v2",
+      "name": "Re-read C2 Lease Table",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "operation": "search",
+        "options": {},
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $(\"C2 Resource Settings\").first().json.base_id }}"
+        },
+        "returnAll": true,
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $(\"C2 Resource Settings\").first().json.ideas_table_id }}"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $(\"C2 Resource Settings\").first().json.workspace_id }}"
+        }
+      },
+      "position": [
+        -5,
+        260
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-lease-settlement-wait-v2",
+      "name": "Settle C2 Lease",
+      "parameters": {
+        "amount": 2
+      },
+      "position": [
+        -225,
+        260
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "webhookId": "f4f4886f-b34b-4281-be91-551fb02736df"
+    },
+    {
+      "id": "c2-verify-lease-v2",
+      "name": "Verify C2 Lease Ownership",
+      "parameters": {
+        "jsCode": "function flattenRows(items) {\n  const rows = [];\n  for (const item of items) {\n    const json = item.json || {};\n    if (Array.isArray(json.data)) rows.push(...json.data);\n    else if (Array.isArray(json.list)) rows.push(...json.list);\n    else rows.push(json);\n  }\n  return rows;\n}\nfunction value(row, name) {\n  return row?.[name] ?? row?.fields?.[name] ?? '';\n}\nconst selected = $('Select Next Queued C2 Idea').first().json;\nconst row = flattenRows($input.all()).find(candidate => String(value(candidate,'Id') || value(candidate,'id') || candidate?.id_fields?.Id || '') === selected.row_id);\nconst actualNote = String(value(row,'review_notes'));\nconst actualProgress = String(value(row,'progress'));\nconst leaseOwned = Boolean(row) && actualProgress === 'Processing' && actualNote === selected.lease_note;\nreturn [{ json: {\n  ...selected,\n  lease_owned:leaseOwned,\n  lease_actual_progress:actualProgress,\n  lease_actual_note:actualNote,\n  skip:!leaseOwned,\n  ok:leaseOwned,\n  reason:leaseOwned ? '' : 'Channel 2 launch lost the lease race; another execution owns this row',\n  workflow_stage:leaseOwned ? 'c2_lease_acquired' : 'c2_lease_lost'\n} }];"
+      },
+      "position": [
+        220,
+        260
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-lease-owned-if-v2",
+      "name": "C2 Lease Owned?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-lease-owned-condition-v2",
+              "leftValue": "={{ String($json.lease_owned === true) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        450,
+        260
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c2-lease-lost-output-v2",
+      "name": "C2 Lease Lost Output",
+      "parameters": {
+        "jsCode": "return [{ json: { ...$json, ok:false, skip:true, safe_stop:true, final_stage:'c2_organizer_lease_lost' } }];"
+      },
+      "position": [
+        680,
+        430
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-script-ready-guard-v2",
+      "name": "C2 Script Output Ready?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-script-contract-v2",
+              "leftValue": "={{ String($json.ok === true && Boolean($json.script_text) && Boolean($json.script_manifest_key || $json.script_manifest_url) && Number($json.chapter_count || 0) > 0 && !$json.error) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1400,
+        100
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c2-script-record-created-guard-v2",
+      "name": "C2 Script Record Created?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-script-record-contract-v2",
+              "leftValue": "={{ String(Boolean($json.Id || $json.id || $json.id_fields?.Id) && !$json.error) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        1860,
+        80
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-mark-script-failed-v2",
+      "name": "Mark C2 Script Failed",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "minio_prefix",
+              "id": "minio_prefix",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "target_duration_seconds",
+              "id": "target_duration_seconds",
+              "readOnly": false,
+              "removed": false,
+              "type": "number"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "style_version",
+              "id": "style_version",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "minio_prefix": "={{ $(\"Select Next Queued C2 Idea\").first().json.project_object_prefix }}",
+            "progress": "Script Failed",
+            "review_notes": "={{ ('Stage 1 stopped safely: ' + String($json.error?.message || $json.message || $json.error || 'script output contract failed')).slice(0, 1800) }}",
+            "style_version": "gym_coach_avatar_v1",
+            "target_duration_seconds": "={{ $(\"Select Next Queued C2 Idea\").first().json.target_duration_seconds }}"
+          }
+        },
+        "id": "={{ $(\"Select Next Queued C2 Idea\").first().json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        1640,
+        300
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-script-failed-output-v2",
+      "name": "C2 Script Failed Output",
+      "parameters": {
+        "jsCode": "return [{ json: { ...$('Select Next Queued C2 Idea').first().json, ok:false, safe_stop:true, retryable:true, final_stage:'c2_stage1_script_failed', error:String($json.error?.message || $json.message || $json.error || 'script output contract failed') } }];"
+      },
+      "position": [
+        1870,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-close-run-failed-v2",
+      "name": "Close C2 Run Script Failed",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "status",
+              "id": "status",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "completed_at",
+              "id": "completed_at",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "error_stage",
+              "id": "error_stage",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "error_message",
+              "id": "error_message",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "completed_at": "={{ $now.toISO() }}",
+            "error_message": "Stage 1 script adaptation or script record contract failed; inspect the saved n8n execution.",
+            "error_stage": "script_adaptation_or_record",
+            "status": "Failed"
+          }
+        },
+        "id": "={{ $('Create C2 Run Audit').first().json.Id || $('Create C2 Run Audit').first().json.id || $('Create C2 Run Audit').first().json.id_fields?.Id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "miat4sst9xpst2n"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        1870,
+        300
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-organizer-execute-voiceover-v3",
+      "name": "Execute C2 Voiceover",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "workflowId": "dDNwwnFus03S0bmF"
+      },
+      "position": [
+        2180,
+        40
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-organizer-voiceover-ready-v3",
+      "name": "C2 Voiceover Output Ready?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-organizer-voiceover-ready-v3-condition",
+              "leftValue": "={{ String($json.ok === true && Boolean($json.voiceover_manifest_key || $json.voiceover_manifest_url) && Number($json.duration_seconds || 0) > 0 && !$json.error) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        2440,
+        40
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c2-organizer-execute-visual-v3",
+      "maxTries": 2,
+      "name": "Execute C2 Visual Planner V3",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "workflowId": "WbDNnyXcaXMC4f3g"
+      },
+      "position": [
+        2700,
+        40
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "waitBetweenTries": 30000
+    },
+    {
+      "id": "c2-organizer-visual-ready-v3",
+      "name": "C2 Visual Dynamics Ready?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-organizer-visual-ready-v8-condition",
+              "leftValue": "={{ String($json.ok === true && $json.visual_stage === 'visual_plan_ready' && Number($json.scene_count || 0) > 0 && $json.visual_plan?.schema_version === 'c2_visual_plan_v8_canonical_asset_identity' && $json.visual_plan?.planner?.mode === 'c2_chapter_director_v6_canonical_asset_identity' && $json.text_policy_qa?.passed === true && $json.visual_dynamics_qa?.passed === true && $json.visual_balance_qa?.passed === true && $json.visual_renderability_qa?.passed === true && $json.asset_identity_qa?.passed === true && !$json.error) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        2960,
+        40
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c2-organizer-execute-resolver-v3",
+      "maxTries": 2,
+      "name": "Execute C2 Asset Resolver",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "workflowId": "S466se89e0G1DSyG"
+      },
+      "position": [
+        3220,
+        40
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "waitBetweenTries": 30000
+    },
+    {
+      "id": "c2-organizer-resolver-ready-v3",
+      "name": "C2 Asset Manifest Ready?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-organizer-resolver-ready-v3-condition",
+              "leftValue": "={{ String($json.ok === true && Boolean($json.asset_manifest_key || $json.asset_manifest_url) && Number($json.missing_asset_request_count || 0) >= 0 && !$json.error) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        3480,
+        40
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c2-organizer-prepare-generation-v3",
+      "name": "Prepare C2 Safe Image Batches",
+      "parameters": {
+        "jsCode": "const input = { ...$json };\nconst maxAssets = 2;\nconst missing = Math.max(0, Number(input.missing_asset_request_count || 0));\nconst requiredBatches = Math.ceil(missing / maxAssets);\nreturn [{ json: {\n  ...input,\n  style_bible_key: 'shared/style/style-bible.v6.json',\n  generation_iteration: 0,\n  generation_batch_limit: Math.max(15, Math.min(120, requiredBatches + 5)),\n  max_assets: maxAssets,\n  allow_real_image_generation: true,\n  force_regenerate: false,\n  dry_run: false,\n  workflow_stage: 'c2_image_generation_batches_prepared'\n} }];"
+      },
+      "position": [
+        3740,
+        40
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-organizer-has-missing-v3",
+      "name": "C2 Has Missing Assets?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-organizer-has-missing-v3-condition",
+              "leftValue": "={{ String(Number($json.missing_asset_request_count || 0) > 0) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        4000,
+        40
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c2-organizer-execute-image-v3",
+      "maxTries": 2,
+      "name": "Execute C2 Image Generation Batch",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "workflowId": "73wz7tVBlLMnpokp"
+      },
+      "position": [
+        4260,
+        -80
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "waitBetweenTries": 30000
+    },
+    {
+      "id": "c2-organizer-image-ready-v3",
+      "name": "C2 Image Batch Succeeded?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-organizer-image-ready-v3-condition",
+              "leftValue": "={{ String($json.ok === true && Number($json.generation_failure_count || 0) === 0 && !$json.error) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        4520,
+        -80
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c2-organizer-more-images-v3",
+      "name": "C2 More Images Required?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-organizer-more-images-v3-condition",
+              "leftValue": "={{ String(Number($json.remaining_generation_request_count || 0) > 0) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        4780,
+        -80
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c2-organizer-advance-batch-v3",
+      "name": "Advance C2 Image Batch",
+      "parameters": {
+        "jsCode": "const nextIteration = Number($json.generation_iteration || 0) + 1;\nreturn [{ json: {\n  ...$json,\n  generation_iteration: nextIteration,\n  max_assets: 2,\n  allow_real_image_generation: true,\n  workflow_stage: 'c2_image_generation_batch_advanced'\n} }];"
+      },
+      "position": [
+        5040,
+        -180
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-organizer-batch-limit-v3",
+      "name": "C2 Image Batch Limit OK?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-organizer-batch-limit-v3-condition",
+              "leftValue": "={{ String(Number($json.generation_iteration || 0) < Number($json.generation_batch_limit || 60)) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        5300,
+        -180
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "c2-organizer-batch-wait-v3",
+      "name": "Wait Between C2 Image Batches",
+      "parameters": {
+        "amount": 3
+      },
+      "position": [
+        5560,
+        -180
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "webhookId": "eb86c08d-80b7-4465-bed2-e18af44cd5ec"
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-organizer-mark-pipeline-failed-v3",
+      "name": "Mark C2 Pre-Asset Pipeline Failed",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "minio_prefix",
+              "id": "minio_prefix",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "target_duration_seconds",
+              "id": "target_duration_seconds",
+              "readOnly": false,
+              "removed": false,
+              "type": "number"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "style_version",
+              "id": "style_version",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "minio_prefix": "={{ $(\"Select Next Queued C2 Idea\").first().json.project_object_prefix }}",
+            "progress": "Pre-Asset Pipeline Failed",
+            "review_notes": "={{ ('Pre-asset pipeline stopped safely at ' + String($json.workflow_stage || $json.visual_stage || $json.asset_stage || $json.image_stage || 'unknown_stage') + ': ' + String($json.error?.message || $json.message || $json.error_message || $json.error || 'output contract failed')).slice(0, 1800) }}",
+            "style_version": "gym_coach_avatar_v1",
+            "target_duration_seconds": "={{ $(\"Select Next Queued C2 Idea\").first().json.target_duration_seconds }}"
+          }
+        },
+        "id": "={{ $(\"Select Next Queued C2 Idea\").first().json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        4260,
+        340
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-organizer-close-pipeline-failed-v3",
+      "name": "Close C2 Run Pre-Asset Failed",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "status",
+              "id": "status",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "completed_at",
+              "id": "completed_at",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "error_stage",
+              "id": "error_stage",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "error_message",
+              "id": "error_message",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "completed_at": "={{ $now.toISO() }}",
+            "error_message": "Voiceover, visual planning, asset resolution, or image generation failed; inspect the saved n8n execution.",
+            "error_stage": "pre_asset_pipeline",
+            "status": "Failed"
+          }
+        },
+        "id": "={{ $('Create C2 Run Audit').first().json.Id || $('Create C2 Run Audit').first().json.id || $('Create C2 Run Audit').first().json.id_fields?.Id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "miat4sst9xpst2n"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        4520,
+        340
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-organizer-pipeline-failed-output-v3",
+      "name": "C2 Pre-Asset Pipeline Failed Output",
+      "parameters": {
+        "jsCode": "return [{ json: { ...$('Select Next Queued C2 Idea').first().json, ...$json, ok:false, safe_stop:true, retryable:true, final_stage:'c2_pre_asset_pipeline_failed' } }];"
+      },
+      "position": [
+        4780,
+        340
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-organizer-prepare-auto-qc-v4",
+      "name": "Prepare C2 Automatic Asset QC",
+      "parameters": {
+        "jsCode": "const resolver = $('Execute C2 Asset Resolver').first().json;\nconst current = { ...$json };\nreturn [{ json: {\n  ...resolver,\n  ...current,\n  image_generation_manifest_url: current.image_generation_manifest_url || '',\n  asset_manifest_url: resolver.asset_manifest_url,\n  asset_requests_url: resolver.asset_requests_url,\n  max_regeneration_rounds: 15,\n  min_quality_score: 0.72,\n  allow_real_image_generation: true,\n  allow_paid_fallback: true,\n  manual_review_required: false,\n  workflow_stage: 'c2_automatic_asset_qc_prepared'\n} }];"
+      },
+      "position": [
+        6340,
+        100
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-organizer-asset-qc-v4",
+      "name": "Execute C2 Automatic Asset QC",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "workflowId": "c2AQp7Lk9Vx3Nm5R"
+      },
+      "position": [
+        6600,
+        100
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-organizer-asset-qc-guard-v4",
+      "name": "Execute C2 Automatic Asset QC Succeeded?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-organizer-asset-qc-guard-v4-condition",
+              "leftValue": "={{ String($json.ok === true && ($json.ready_for_timeline === true || $json.reference_preflight_complete === true) && !$json.error) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        6860,
+        100
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-organizer-timeline-v4",
+      "name": "Execute C2 Timeline Builder",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "workflowId": "c2TLb8Qm4Zp6Ks2W"
+      },
+      "position": [
+        7120,
+        100
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-organizer-timeline-guard-v4",
+      "name": "Execute C2 Timeline Builder Succeeded?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-organizer-timeline-guard-v4-condition",
+              "leftValue": "={{ String($json.ok === true && $json.final_stage === 'c2_timeline_ready_preview_pending' && Boolean($json.full_timeline_key) && !$json.error) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        7380,
+        100
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-organizer-preview-v4",
+      "name": "Execute C2 Preview Render",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "mode": "each",
+        "options": {},
+        "workflowId": "IAZMzlMKDTYwIGCV"
+      },
+      "position": [
+        7640,
+        100
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-organizer-preview-guard-v4",
+      "name": "Execute C2 Preview Render Succeeded?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-organizer-preview-guard-v4-condition",
+              "leftValue": "={{ String($json.ok === true && $json.final_stage === 'c2_preview_render_ready' && $json.qc_report?.passed === true && !$json.error) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        7900,
+        100
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-organizer-final-request-v4",
+      "name": "Execute C2 Final Request and Auto Approval",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "workflowId": "c2FRq9M4Xw7Kp2Dz"
+      },
+      "position": [
+        8420,
+        100
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-organizer-final-request-guard-v4",
+      "name": "Execute C2 Final Request and Auto Approval Succeeded?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-organizer-final-request-guard-v4-condition",
+              "leftValue": "={{ String($json.ok === true && $json.final_stage === 'c2_final_render_request_auto_approved' && Boolean($json.approval_key) && !$json.error) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        8680,
+        100
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-organizer-full-render-v4",
+      "name": "Execute C2 Full Render",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "workflowId": "c2FRn8K5Zv3Lp6Qs"
+      },
+      "position": [
+        8940,
+        100
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-organizer-full-render-guard-v4",
+      "name": "Execute C2 Full Render Succeeded?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-organizer-full-render-guard-v4-condition",
+              "leftValue": "={{ String($json.ok === true && $json.final_stage === 'c2_full_render_ready' && $json.qc_report?.passed === true && !$json.error) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        9200,
+        100
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-organizer-prepare-publishing-v4",
+      "name": "Prepare C2 Publishing Package Input",
+      "parameters": {
+        "jsCode": "const selected = $('Select Next Queued C2 Idea').first().json;\nconst script = $('Execute C2 Script Adaptation').first().json;\nconst timeline = $('Execute C2 Timeline Builder').first().json;\nconst full = { ...$json };\nconst response = full.full_render_response || {};\nconst qc = full.qc_report || full.exact_final_qc_report || {};\nconst packageVersion = String(full.final_render_request_version || response.render_request_version || 'v001');\nreturn [{ json: {\n  ...selected,\n  ...script,\n  ...timeline,\n  ...full,\n  exact_title: selected.adapted_title_fr || selected.video_title,\n  package_version: packageVersion,\n  timeline_key: timeline.full_timeline_key,\n  speech_map_key: timeline.speech_map_key,\n  final_video_key: response.final_1080p_key || qc.outputs?.final_1080p_key,\n  final_qc_key: response.qc_report_key || `videos/row-${selected.row_id}/90_qc/final_qc.${packageVersion}.json`,\n  reference_thumbnail_key: selected.thumbnail_minio_key,\n  avatar_reference_key: 'shared/assets/avatar/coach_v1/base/coach_v1_style_reference_smoothed_v2.png',\n  allow_real_image_generation: true,\n  max_thumbnail_attempts: 3,\n  manual_review_required: false,\n  workflow_stage: 'c2_publishing_package_prepared'\n} }];"
+      },
+      "position": [
+        9460,
+        100
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-organizer-publishing-v4",
+      "name": "Execute C2 Publishing Package",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "workflowId": "c2PPkg8L4Vn2Qs7Wx"
+      },
+      "position": [
+        9720,
+        100
+      ],
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-organizer-publishing-guard-v4",
+      "name": "C2 Publishing Package Succeeded?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-organizer-publishing-guard-v4-condition",
+              "leftValue": "={{ String($json.ok === true && $json.final_stage === 'c2_publishing_package_ready' && Boolean($json.publisher_package_key) && !$json.error) }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        9980,
+        100
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-organizer-mark-complete-v4",
+      "name": "Mark C2 One-Click Production Complete",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "minio_prefix",
+              "id": "minio_prefix",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "target_duration_seconds",
+              "id": "target_duration_seconds",
+              "readOnly": false,
+              "removed": false,
+              "type": "number"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "style_version",
+              "id": "style_version",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "Ready to Upload",
+            "review_notes": "={{ `One-click Channel 2 production complete. Publisher package: ${$json.publisher_package_url}. No manual review gate was used.` }}"
+          }
+        },
+        "id": "={{ $(\"Select Next Queued C2 Idea\").first().json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        10240,
+        100
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-organizer-close-complete-v4",
+      "name": "Close C2 One-Click Run Complete",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "status",
+              "id": "status",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "completed_at",
+              "id": "completed_at",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "error_stage",
+              "id": "error_stage",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "error_message",
+              "id": "error_message",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "completed_at": "={{ $now.toISO() }}",
+            "error_message": "",
+            "error_stage": "",
+            "status": "Complete"
+          }
+        },
+        "id": "={{ $('Create C2 Run Audit').first().json.Id || $('Create C2 Run Audit').first().json.id || $('Create C2 Run Audit').first().json.id_fields?.Id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "miat4sst9xpst2n"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        10500,
+        100
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-organizer-final-complete-v4",
+      "name": "Final C2 One-Click Output",
+      "parameters": {
+        "jsCode": "return [{ json: { ...$('Execute C2 Publishing Package').first().json, ok:true, safe_stop:false, manual_review_required:false, final_stage:'c2_one_click_production_complete' } }];"
+      },
+      "position": [
+        10760,
+        100
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-organizer-prepare-final-request-contract-v5",
+      "name": "Prepare C2 Final Request Input",
+      "parameters": {
+        "jsCode": "const input = { ...$json };\nconst clean = value => String(value || '').trim().replace(/^\\/+/, '');\nconst blockers = [];\nconst choose = (label, values) => {\n  const distinct = [...new Set(values.map(clean).filter(Boolean))];\n  if (distinct.length !== 1) blockers.push(distinct.length ? `${label}_contract_mismatch` : `missing_${label}`);\n  return distinct[0] || '';\n};\nconst fullTimelineKey = choose('full_timeline_key', [input.full_timeline_key]);\nconst assetLockKey = choose('asset_lock_key', [input.asset_lock_key]);\nconst speechMapKey = choose('speech_map_key', [input.speech_map_key]);\nconst voiceoverKey = choose('voiceover_key', [input.voiceover_key]);\nconst gateKeys = input.preview_gate_qc_keys || {};\nfor (const label of ['beginning', 'middle', 'ending']) if (!clean(gateKeys[label])) blockers.push(`missing_${label}_preview_qc_key`);\nif (input.all_preview_gates_passed !== true) blockers.push('all_preview_gates_not_passed');\nreturn [{ json: {\n  schema_version: 'c2_final_render_request_input.v2_bme_gates',\n  channel_id: 'channel-2',\n  row_id: String(input.row_id || ''),\n  run_id: String(input.run_id || ''),\n  storage_bucket: String(input.storage_bucket || 'channel-2'),\n  project_object_prefix: String(input.project_object_prefix || ''),\n  creative_revision_id: String(input.creative_revision_id || ''),\n  full_timeline_key: fullTimelineKey,\n  asset_lock_key: assetLockKey,\n  speech_map_key: speechMapKey,\n  voiceover_key: voiceoverKey,\n  preview_gate_qc_keys: Object.fromEntries(Object.entries(gateKeys).map(([label, value]) => [label, clean(value)])),\n  all_preview_gates_passed: input.all_preview_gates_passed === true,\n  handoff_contract_valid: blockers.length === 0,\n  handoff_contract_blockers: [...new Set(blockers)],\n  source_contracts: {\n    asset_lock_id: String(input.asset_lock_id || ''),\n    timeline_version: String(input.timeline_version || ''),\n    preview_gate_labels: input.preview_gate_labels || []\n  },\n  workflow_stage: 'c2_final_request_input_bme_prepared'\n} }];"
+      },
+      "position": [
+        8160,
+        100
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-organizer-expand-preview-gates-v5",
+      "name": "Expand C2 Preview Gates",
+      "parameters": {
+        "jsCode": "const timeline = { ...$json };\nconst artifacts = timeline.preview_artifacts || {};\nconst labels = ['beginning', 'middle', 'ending'];\nconst issues = labels.filter(label => !artifacts[label]?.render_request_key);\nif (timeline.all_preview_gates_required !== true) issues.push('timeline_does_not_require_all_preview_gates');\nif (issues.length) throw new Error(`C2 preview gate expansion failed: ${issues.join(' | ')}`);\nreturn labels.map(label => ({ json: {\n  ...timeline,\n  preview_gate_label: label,\n  render_request_key: artifacts[label].render_request_key,\n  render_request_url: artifacts[label].render_request_url,\n  preview_gate_duration_seconds: artifacts[label].duration_seconds,\n  workflow_stage: `c2_${label}_preview_gate_prepared`\n} }));"
+      },
+      "position": [
+        7560,
+        100
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-organizer-aggregate-preview-gates-v5",
+      "name": "Aggregate C2 Preview Gates",
+      "parameters": {
+        "jsCode": "const results = $input.all().map(item => item.json || {});\nconst labels = ['beginning', 'middle', 'ending'];\nconst byLabel = Object.fromEntries(results.map(result => [String(result.preview_gate_label || ''), result]));\nconst blockers = [];\nfor (const label of labels) {\n  const result = byLabel[label];\n  if (!result) blockers.push(`missing_${label}_preview_gate`);\n  else if (result.ok !== true || result.preview_qc_valid !== true || result.qc_report?.passed !== true) blockers.push(`${label}_preview_gate_failed`);\n}\nconst beginning = byLabel.beginning || results[0] || {};\nconst passed = blockers.length === 0;\nreturn [{ json: {\n  ...beginning,\n  ok: passed,\n  safe_stop: !passed,\n  all_preview_gates_passed: passed,\n  preview_gate_labels: labels,\n  preview_gate_results: byLabel,\n  preview_gate_qc_keys: Object.fromEntries(labels.map(label => [label, String(byLabel[label]?.qc_report_key || '')])),\n  preview_qc_valid: passed,\n  preview_qc_passed: passed,\n  final_stage: passed ? 'c2_preview_render_ready' : 'c2_preview_render_blocked',\n  progress: passed ? 'Beginning, Middle, and Ending Preview QC Passed' : 'Preview Gate Blocked',\n  blockers,\n  next_required_stage: passed ? 'build_final_render_request' : 'fix_preview_gate'\n} }];"
+      },
+      "position": [
+        7900,
+        100
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-organizer-reference-preflight-complete-v1",
+      "name": "C2 Reference Preflight Complete?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-organizer-reference-preflight-complete-v1-condition",
+              "leftValue": "={{ String($json.reference_preflight_complete === true && $json.ready_for_timeline !== true && $json.next_required_stage === 'image_generation') }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        5820,
+        -80
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-organizer-resume-after-reference-preflight-v1",
+      "name": "Resume C2 Images After Reference Preflight",
+      "parameters": {
+        "jsCode": "const remaining = Math.max(1, Number($json.remaining_content_request_count || $json.reference_preflight?.remaining_content_request_count || 1));\nconst maxAssets = 2;\nreturn [{ json: {\n  ...$json,\n  generation_iteration: 0,\n  generation_batch_limit: Math.max(15, Math.min(120, Math.ceil(remaining / maxAssets) + 5)),\n  remaining_generation_request_count: remaining,\n  max_assets: maxAssets,\n  allow_real_image_generation: true,\n  allow_paid_fallback: true,\n  force_regenerate: false,\n  dry_run: false,\n  workflow_stage: 'c2_reference_preflight_passed_content_generation_resumed'\n} }];"
+      },
+      "position": [
+        6080,
+        -180
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-organizer-search-downstream-turn-v1",
+      "name": "Search C2 Rows for Downstream Turn",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "operation": "search",
+        "options": {},
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "returnAll": true,
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        5040,
+        100
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-organizer-evaluate-downstream-turn-v1",
+      "name": "Evaluate Earlier C2 Row Gate",
+      "parameters": {
+        "jsCode": "function value(row, ...names) {\n  for (const name of names) {\n    if (row && row[name] !== undefined && row[name] !== null && row[name] !== '') return row[name];\n    if (row && row.fields && row.fields[name] !== undefined && row.fields[name] !== null && row.fields[name] !== '') return row.fields[name];\n  }\n  return '';\n}\nfunction flattenRows(items) {\n  const rows = [];\n  for (const item of items) {\n    const json = item.json || {};\n    if (Array.isArray(json.data)) rows.push(...json.data);\n    else if (Array.isArray(json.list)) rows.push(...json.list);\n    else rows.push(json);\n  }\n  return rows.filter(row => row && Object.keys(row).length);\n}\nfunction leaseIsStale(row) {\n  const note = String(value(row, 'review_notes'));\n  const explicit = note.match(/:UNTIL:([^\\s]+)/);\n  if (!explicit) return false;\n  const expiry = Date.parse(explicit[1]);\n  return Number.isFinite(expiry) && expiry < Date.now();\n}\nfunction isTerminal(progress) {\n  return /(?:blocked|failed|discard|published|ready to upload|publishing package ready|review required|approval required|not tested)/i.test(progress);\n}\nconst selected = $('Select Next Queued C2 Idea').first().json;\nconst current = $('Execute C2 Image Generation Batch').last().json;\nconst rowId = Number(selected.row_id);\nconst rows = flattenRows($input.all());\nconst blockers = rows\n  .filter(row => {\n    const id = Number(value(row, 'Id', 'id') || row.id_fields?.Id || Number.MAX_SAFE_INTEGER);\n    const progress = String(value(row, 'progress')).trim();\n    return id < rowId && progress.toLowerCase() !== 'queued' && !isTerminal(progress) && !leaseIsStale(row);\n  })\n  .sort((a, b) => Number(value(a,'Id','id')) - Number(value(b,'Id','id')));\nconst blocker = blockers[0] || null;\nreturn [{ json: {\n  ...selected,\n  ...current,\n  earlier_row_blocking_downstream:Boolean(blocker),\n  blocking_row_id:blocker ? String(value(blocker,'Id','id') || blocker.id_fields?.Id || '') : '',\n  blocking_row_progress:blocker ? String(value(blocker,'progress')) : '',\n  downstream_gate_version:'c2_ordered_downstream_gate_v1',\n  workflow_stage:blocker ? 'c2_images_ready_waiting_row_order' : 'c2_downstream_turn_acquired'\n} }];"
+      },
+      "position": [
+        5300,
+        100
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-organizer-earlier-row-gate-v1",
+      "name": "Earlier C2 Row Blocks Downstream?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-earlier-row-blocks-downstream-v1",
+              "leftValue": "={{ $json.earlier_row_blocking_downstream === true }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": true
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        5560,
+        100
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-organizer-mark-images-row-order-v1",
+      "name": "Mark C2 Images Waiting Row Order",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "Images Ready - Waiting Row Order"
+          }
+        },
+        "id": "={{ $('Select Next Queued C2 Idea').first().json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        5820,
+        320
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-organizer-wait-earlier-row-v1",
+      "name": "Wait for Earlier C2 Row",
+      "parameters": {
+        "amount": 15,
+        "resume": "timeInterval",
+        "unit": "minutes"
+      },
+      "position": [
+        6080,
+        320
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "webhookId": "06ae7cf5-c044-4bee-b520-5f58bf86465a"
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-organizer-mark-publishing-retry-v1",
+      "name": "Mark C2 Publishing Package Retry Pending",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_status",
+              "id": "publishing_status",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_last_error",
+              "id": "publishing_last_error",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "={{ $json.retryable === true ? 'Publishing Package Retry Pending' : 'Publishing Package Failed' }}",
+            "publishing_last_error": "={{ [...new Set([...(Array.isArray($json.blockers) ? $json.blockers : []), $json.publishing_error, $json.error?.message, $json.message].filter(Boolean))].join(' | ').slice(0, 1800) }}",
+            "publishing_status": "={{ $json.retryable === true ? 'retry_pending' : 'failed' }}",
+            "review_notes": "={{ `Stage 11 stopped safely. The final render and QC remain approved; resume only the publishing package stage. ${String($json.publishing_error || $json.error?.message || $json.message || 'Publishing package failed.')}`.slice(0, 1800) }}"
+          }
+        },
+        "id": "={{ $(\"Select Next Queued C2 Idea\").first().json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        8940,
+        340
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-organizer-publishing-retry-output-v1",
+      "name": "C2 Publishing Package Retry Output",
+      "parameters": {
+        "jsCode": "return [{ json: { ...$('Select Next Queued C2 Idea').first().json, ...$json, ok:false, safe_stop:true, youtube_upload_skipped:true, preserve_final_render:true, resume_from_stage:11, final_stage:$json.retryable === true ? 'c2_publishing_package_retry_pending' : 'c2_publishing_package_failed' } }];"
+      },
+      "position": [
+        9200,
+        340
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    }
+  ],
+  "parentFolderId": "tWjotqvWUVfHzlr4",
+  "pinData": {},
+  "settings": {
+    "availableInMCP": false,
+    "binaryMode": "separate",
+    "executionOrder": "v1",
+    "executionTimeout": 86400,
+    "saveExecutionProgress": true,
+    "saveManualExecutions": true
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "triggerCount": 0,
+  "updatedAt": "2026-07-29T20:32:30.117+00:00",
+  "versionCounter": 34,
+  "versionId": "789f6250-8914-4120-9b3c-9061f347274f"
+}

@@ -1,0 +1,129 @@
+{
+  "active": true,
+  "activeVersionId": "db6785ab-0742-47f2-9a44-0ebf32f03311",
+  "connections": {
+    "Call C2 Voiceover Helper": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize C2 Voiceover Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize C2 Voiceover Input": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Call C2 Voiceover Helper",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize C2 Voiceover Input",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-07-04T16:37:23.377+00:00",
+  "description": null,
+  "id": "dDNwwnFus03S0bmF",
+  "isArchived": false,
+  "meta": null,
+  "name": "C2 VOICEOVER subworkflow - STAGE 2 ELEVENLABS",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "c2-voice-trigger",
+      "name": "When Executed by Another Workflow",
+      "parameters": {},
+      "position": [
+        -700,
+        0
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-voice-normalize",
+      "name": "Normalize C2 Voiceover Input",
+      "parameters": {
+        "jsCode": "function first(...values) {\n  for (const value of values) if (value !== undefined && value !== null && value !== '') return value;\n  return '';\n}\n\nconst rowId = String(first($json.row_id, $json.source_row_id, $json.Id, $json.id, ''));\nconst bucket = first($json.storage_bucket, 'channel-2');\nconst prefix = String(first($json.project_object_prefix, rowId ? `videos/row-${rowId}` : ''));\nconst scriptUrl = first(\n  $json.script_text_url,\n  $json.script_url,\n  prefix ? `https://minio-api.jcortesn8n.cfd/${bucket}/${prefix}/10_script/script.fr.txt` : ''\n);\nconst scriptManifestUrl = first(\n  $json.script_manifest_url,\n  prefix ? `https://minio-api.jcortesn8n.cfd/${bucket}/${prefix}/10_script/script_manifest.json` : ''\n);\nconst scriptText = first(\n  $json.script_text,\n  $json.full_script,\n  $json.script_manifest?.full_script,\n  ($json.script_manifest?.chapters || []).map(c => c.text || c.narration || '').join('\\n\\n')\n);\n\nreturn [{ json: {\n  ...$json,\n  channel_id: 'channel-2',\n  language: 'fr',\n  row_id: rowId,\n  storage_bucket: bucket,\n  project_object_prefix: prefix,\n  script_text: scriptText,\n  script_text_url: scriptUrl,\n  script_manifest: $json.script_manifest || {},\n  script_manifest_url: scriptManifestUrl,\n  voice_name: 'Damon',\n  voice_id: first($json.voice_id, $json.c2_damon_voice_id, 'VQfFNVUk9eTKv2VTo3pg'),\n  model_id: 'eleven_v3',\n  speed: 1.0,\n  output_format: 'mp3_44100_128',\n  use_default_voice_settings: true,\n  chunk_max_chars: Number(first($json.voiceover_chunk_max_chars, 1600)),\n  voiceover_stage: 'input_normalized_elevenlabs_v3'\n} }];"
+      },
+      "position": [
+        -420,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-voice-call-helper",
+      "name": "Call C2 Voiceover Helper",
+      "parameters": {
+        "authentication": "none",
+        "contentType": "json",
+        "jsonBody": "={{ JSON.stringify({ row_id: String($json.row_id || ''), run_id: String($json.run_id || ''), storage_bucket: $json.storage_bucket || 'channel-2', project_object_prefix: $json.project_object_prefix || '', script_text: $json.script_text || '', script_text_url: $json.script_text_url || '', script_manifest: $json.script_manifest || {}, script_manifest_url: $json.script_manifest_url || '', voice_id: $json.voice_id || 'VQfFNVUk9eTKv2VTo3pg', voice_name: 'Damon', language: 'fr', model_id: 'eleven_v3', speed: 1.0, output_format: 'mp3_44100_128', use_default_voice_settings: true, chunk_max_chars: Number($json.chunk_max_chars || 1600), force_regenerate: Boolean($json.force_regenerate || false) }) }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 7200000
+        },
+        "provideSslCertificates": false,
+        "sendBody": true,
+        "sendHeaders": false,
+        "sendQuery": false,
+        "specifyBody": "json",
+        "url": "http://channel2-visual-helper:8787/c2/voiceover"
+      },
+      "position": [
+        -120,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-voice-normalize-output",
+      "name": "Normalize C2 Voiceover Output",
+      "parameters": {
+        "jsCode": "const input = $('Normalize C2 Voiceover Input').first().json;\nconst body = { ...$json };\nif (body.ok !== true) {\n  const detail = body.detail || body;\n  throw new Error('C2 voiceover helper failed: ' + JSON.stringify(detail).slice(0, 1200));\n}\nreturn [{ json: {\n  ...input,\n  ...body,\n  ok: true,\n  voiceover_stage: 'voiceover_ready',\n  next_required_stage: 'visual_planner_after_voiceover_review'\n} }];"
+      },
+      "position": [
+        180,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    }
+  ],
+  "parentFolderId": "tWjotqvWUVfHzlr4",
+  "pinData": {},
+  "settings": {
+    "availableInMCP": false,
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "triggerCount": 0,
+  "updatedAt": "2026-07-17T02:27:10.735+00:00",
+  "versionCounter": 5,
+  "versionId": "db6785ab-0742-47f2-9a44-0ebf32f03311"
+}

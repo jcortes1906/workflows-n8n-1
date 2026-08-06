@@ -1,0 +1,167 @@
+{
+  "captured_at": "2026-08-05T18:34:57.269669+00:00",
+  "files": [
+    {
+      "active_version_id": "9a9e4a24-e903-4e27-9e33-07e8c8cd74c0",
+      "name": "C2 IMAGE GENERATION subworkflow - STAGE 5",
+      "path": "workflows/73wz7tVBlLMnpokp.json",
+      "sha256": "505124b4f83acf6503cb01fa060efe00c4da6cb5b067895cbadcc5995750ade6",
+      "version_id": "9a9e4a24-e903-4e27-9e33-07e8c8cd74c0",
+      "workflow_id": "73wz7tVBlLMnpokp"
+    },
+    {
+      "active_version_id": "f7862c9c-aa7f-49c0-b2b2-8cd54ab47366",
+      "name": "C2 RENDER subworkflow - STAGE 8",
+      "path": "workflows/IAZMzlMKDTYwIGCV.json",
+      "sha256": "a58fd66182c27bff758832345af20d5502bb7003dea2ce8d2b8ecf9f03894dd6",
+      "version_id": "f7862c9c-aa7f-49c0-b2b2-8cd54ab47366",
+      "workflow_id": "IAZMzlMKDTYwIGCV"
+    },
+    {
+      "active_version_id": "789f6250-8914-4120-9b3c-9061f347274f",
+      "name": "C2 ONE-CLICK PRODUCTION ORGANIZER",
+      "path": "workflows/IlpHhImlrcaSfbfP.json",
+      "sha256": "16519c5aca89071d83d3690a74c9aa2238b3966d5f47eba20e380efcdb53ad4b",
+      "version_id": "789f6250-8914-4120-9b3c-9061f347274f",
+      "workflow_id": "IlpHhImlrcaSfbfP"
+    },
+    {
+      "active_version_id": "aff597bc-a23c-4151-8365-f4a662103178",
+      "name": "C2 SCRIPT ADAPTATION subworkflow - STAGE 1",
+      "path": "workflows/PGDwkZBrtKKFeGri.json",
+      "sha256": "74c5605339bf521dad670f87df6ac191e8e51b0e51673ed35b4b4bc280bea301",
+      "version_id": "aff597bc-a23c-4151-8365-f4a662103178",
+      "workflow_id": "PGDwkZBrtKKFeGri"
+    },
+    {
+      "active_version_id": "aac6ce82-84e0-475a-bebc-88767f5b111e",
+      "name": "C2 ASSET RESOLVER subworkflow - STAGE 4",
+      "path": "workflows/S466se89e0G1DSyG.json",
+      "sha256": "b0e53d371e1e1c34e1261e68ca44763456c656f20e5aea8c3afe6f42ab214c72",
+      "version_id": "aac6ce82-84e0-475a-bebc-88767f5b111e",
+      "workflow_id": "S466se89e0G1DSyG"
+    },
+    {
+      "active_version_id": "323abaf5-b5ae-4f4c-baa1-3bd461f409f9",
+      "name": "C2 VISUAL PLANNER subworkflow - STAGE 3",
+      "path": "workflows/WbDNnyXcaXMC4f3g.json",
+      "sha256": "eb5e0660ee8f5e4df90e99946b0622affdfe21cca66e783e5de3518b40a9c647",
+      "version_id": "323abaf5-b5ae-4f4c-baa1-3bd461f409f9",
+      "workflow_id": "WbDNnyXcaXMC4f3g"
+    },
+    {
+      "active_version_id": "5acd7486-bfd9-4cd0-a9d9-8b626c3cd02c",
+      "name": "C2 AUTOMATIC ASSET QC + PROMOTION subworkflow - STAGE 6",
+      "path": "workflows/c2AQp7Lk9Vx3Nm5R.json",
+      "sha256": "8c1d8e7433e2f5e788226d7edfdb7f925a04c3499b127e165f77c343181cd3dc",
+      "version_id": "5acd7486-bfd9-4cd0-a9d9-8b626c3cd02c",
+      "workflow_id": "c2AQp7Lk9Vx3Nm5R"
+    },
+    {
+      "active_version_id": "491d9247-d685-4431-addf-287991744964",
+      "name": "C2 FULL RENDER subworkflow - STAGE 10",
+      "path": "workflows/c2FRn8K5Zv3Lp6Qs.json",
+      "sha256": "f566b946e1291174506952b64727d9f239fdf124853996bd21e76ac13a9dc856",
+      "version_id": "491d9247-d685-4431-addf-287991744964",
+      "workflow_id": "c2FRn8K5Zv3Lp6Qs"
+    },
+    {
+      "active_version_id": "af4bf627-d438-4c80-97dd-6734bacc51de",
+      "name": "C2 BUILD + AUTO-APPROVE FINAL RENDER REQUEST - STAGE 9",
+      "path": "workflows/c2FRq9M4Xw7Kp2Dz.json",
+      "sha256": "01920ed5abad34db08e70aec8c2d76c6e0115c6fcc2c0520ae4ac9023c9c2a1d",
+      "version_id": "af4bf627-d438-4c80-97dd-6734bacc51de",
+      "workflow_id": "c2FRq9M4Xw7Kp2Dz"
+    },
+    {
+      "active_version_id": "da20cc60-6bd0-483a-982b-429587f3c68e",
+      "name": "C2 PUBLISHING PACKAGE - STAGE 11",
+      "path": "workflows/c2PPkg8L4Vn2Qs7Wx.json",
+      "sha256": "7d15b2f1953d79d3f1e0c65ff3a12a5adab71616a15bbfda50b29ce607aa74c4",
+      "version_id": "da20cc60-6bd0-483a-982b-429587f3c68e",
+      "workflow_id": "c2PPkg8L4Vn2Qs7Wx"
+    },
+    {
+      "active_version_id": "b40ac402-c550-4d41-8c49-aebcc99c3467",
+      "name": "C2 TIMELINE BUILDER subworkflow - STAGE 7",
+      "path": "workflows/c2TLb8Qm4Zp6Ks2W.json",
+      "sha256": "6dcdbe79b453d6b658c1868c16e82313ec8e395310fd47f388c694ae38bbce95",
+      "version_id": "b40ac402-c550-4d41-8c49-aebcc99c3467",
+      "workflow_id": "c2TLb8Qm4Zp6Ks2W"
+    },
+    {
+      "active_version_id": "db6785ab-0742-47f2-9a44-0ebf32f03311",
+      "name": "C2 VOICEOVER subworkflow - STAGE 2 ELEVENLABS",
+      "path": "workflows/dDNwwnFus03S0bmF.json",
+      "sha256": "9e6c1a4da944a3d9db874f5a67dc8cecb14092e44d0c3186ad664d8fd3ee651a",
+      "version_id": "db6785ab-0742-47f2-9a44-0ebf32f03311",
+      "workflow_id": "dDNwwnFus03S0bmF"
+    },
+    {
+      "path": "active_history.json",
+      "sha256": "558395a82c5a1f034f72769b24e542314180f5d5f6f6e8dd5a7c57cbc849bbe1"
+    },
+    {
+      "path": "published_versions.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "publish_history.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "shared_workflows.json",
+      "sha256": "b29d1f7212c631b42ac5de99186755b5b889c10f7958e05787780399c0aad8b9"
+    },
+    {
+      "path": "workflow_tags.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "active_executions.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "github_autosaver.redacted.json",
+      "sha256": "1facf198b76fd2799962fe480af099726eb60872430eb9215e24224b37779ea5"
+    }
+  ],
+  "github_autosaver": {
+    "active": false,
+    "configuration_mismatch_detected": true,
+    "referencing_workflow_count": 0,
+    "workflow_id": "51saAvtJ9c31T3sv"
+  },
+  "safety": {
+    "after_digest": "fd7bb104f457ffc9712f5962a2c55aa78dbc679d7be41041fd811bdcbb47ad29",
+    "before_digest": "fd7bb104f457ffc9712f5962a2c55aa78dbc679d7be41041fd811bdcbb47ad29",
+    "database_writes": 0,
+    "unchanged": true,
+    "workflow_mutations": 0
+  },
+  "schema_version": "c2_multilingual_step1_baseline.v1",
+  "scope": {
+    "channel": "channel-2",
+    "production_language": "fr",
+    "workflow_count": 12,
+    "workflow_ids": [
+      "PGDwkZBrtKKFeGri",
+      "dDNwwnFus03S0bmF",
+      "WbDNnyXcaXMC4f3g",
+      "S466se89e0G1DSyG",
+      "73wz7tVBlLMnpokp",
+      "c2AQp7Lk9Vx3Nm5R",
+      "c2TLb8Qm4Zp6Ks2W",
+      "IAZMzlMKDTYwIGCV",
+      "c2FRq9M4Xw7Kp2Dz",
+      "c2FRn8K5Zv3Lp6Qs",
+      "c2PPkg8L4Vn2Qs7Wx",
+      "IlpHhImlrcaSfbfP"
+    ]
+  },
+  "source": {
+    "database": "n8n",
+    "postgres_container": "postgres-cjnmunigo8y8a8by841xksko",
+    "target": "root@167.233.75.1"
+  }
+}

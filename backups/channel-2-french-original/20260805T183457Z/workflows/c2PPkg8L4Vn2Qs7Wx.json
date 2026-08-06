@@ -1,0 +1,767 @@
+{
+  "active": true,
+  "activeVersionId": "da20cc60-6bd0-483a-982b-429587f3c68e",
+  "connections": {
+    "Build Immutable Publishing Package": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Validate Publishing Package Result",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Normalize Publishing Package Error",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Publishing Package Blocked": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Blocked Publishing Package Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Publishing Package Building": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build Immutable Publishing Package",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mark C2 Publishing Package Ready": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Publishing Package Ready Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Publishing Package Error": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Publishing Package Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Publishing Package Input": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Publishing Input Ready?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Publishing Input Ready?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Publishing Package Building",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Publishing Package Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Publishing Package Ready Output": {
+      "main": []
+    },
+    "Publishing Package Valid?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Publishing Package Ready",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Mark C2 Publishing Package Blocked",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Validate Publishing Package Result": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Publishing Package Valid?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize Publishing Package Input",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-07-11T17:49:51.295+00:00",
+  "description": "Channel 2 Stage 11: build/reuse exact immutable French metadata, captions, two-reference thumbnail, QC, and publisher package; stop before Publisher or YouTube.",
+  "id": "c2PPkg8L4Vn2Qs7Wx",
+  "isArchived": false,
+  "meta": null,
+  "name": "C2 PUBLISHING PACKAGE - STAGE 11",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "c2-publishing-trigger",
+      "name": "When Executed by Another Workflow",
+      "parameters": {},
+      "position": [
+        -920,
+        0
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-publishing-normalize",
+      "name": "Normalize Publishing Package Input",
+      "parameters": {
+        "jsCode": "function first(...values) {\n  for (const value of values) if (value !== undefined && value !== null && value !== '') return value;\n  return '';\n}\nfunction key(value) { return String(value || '').trim().replace(/^\\/+/, ''); }\nconst input = { ...$json };\nconst rowId = String(first(input.row_id, input.source_row_id, input.Id, input.id, '')).trim();\nconst bucket = String(first(input.storage_bucket, 'channel-2')).trim();\nconst prefix = key(first(input.project_object_prefix, rowId ? `videos/row-${rowId}` : ''));\nconst packageVersion = String(first(input.package_version, '')).trim().toLowerCase();\nconst exactTitle = String(first(input.exact_title, input.adapted_title_fr, input.video_title, '')).normalize('NFC').trim();\nconst scriptManifestKey = key(first(input.script_manifest_key, rowId ? `videos/row-${rowId}/10_script/script_manifest.json` : ''));\nconst timelineKey = key(first(input.timeline_key, input.full_timeline_key, ''));\nconst speechMapKey = key(first(input.speech_map_key, ''));\nconst finalVideoKey = key(first(input.final_video_key, ''));\nconst finalQcKey = key(first(input.final_qc_key, ''));\nconst referenceThumbnailKey = key(first(input.reference_thumbnail_key, input.reference_thumbnail_minio_key, input.thumbnail_minio_key, ''));\nconst avatarReferenceKey = key(first(input.avatar_reference_key, 'shared/assets/avatar/coach_v1/base/coach_v1_style_reference_smoothed_v2.png'));\nconst thumbnailRetrySourceKey = key(first(input.thumbnail_retry_source_key, ''));\nconst thumbnailRetryReason = String(first(input.thumbnail_retry_reason, '')).normalize('NFC').trim();\nconst allowRealImageGeneration = input.allow_real_image_generation === true;\nconst maxThumbnailAttempts = Math.max(1, Math.min(3, Number(input.max_thumbnail_attempts || 2)));\nconst blockers = [];\nif (!/^[0-9]+$/.test(rowId)) blockers.push('invalid_row_id');\nif (bucket !== 'channel-2') blockers.push('channel_2_bucket_required');\nif (prefix !== `videos/row-${rowId}`) blockers.push('canonical_row_prefix_required');\nif (!/^v[0-9]{3}$/.test(packageVersion)) blockers.push('versioned_package_version_required');\nif (!exactTitle) blockers.push('exact_french_title_required');\nif (/\\uFFFD|Ã.|Â.|â€|ð./.test(exactTitle)) blockers.push('title_encoding_invalid');\nconst exact = (value, expression, label) => {\n  if (!value || /(?:^|\\/)(?:latest|current|tmp|candidate)(?:[._\\/-]|$)|\\/generated\\/|channel-1/i.test(value)) blockers.push(`invalid_${label}`);\n  else if (!expression.test(value)) blockers.push(`invalid_${label}`);\n};\nif (rowId) {\n  exact(scriptManifestKey, new RegExp(`^videos/row-${rowId}/10_script/script_manifest(?:\\.v[0-9]{3})?\\.json$`), 'script_manifest_key');\n  exact(timelineKey, new RegExp(`^videos/row-${rowId}/30_timeline/timeline\\.full\\.v[0-9]{3}\\.json$`), 'timeline_key');\n  exact(speechMapKey, new RegExp(`^videos/row-${rowId}/30_timeline/speech_map\\.v[0-9]{3}\\.json$`), 'speech_map_key');\n  exact(finalVideoKey, new RegExp(`^videos/row-${rowId}/50_final/final_1080p\\.v[0-9]{3}\\.mp4$`), 'final_video_key');\n  exact(finalQcKey, new RegExp(`^videos/row-${rowId}/90_qc/final_qc\\.v[0-9]{3}\\.json$`), 'final_qc_key');\n}\nexact(referenceThumbnailKey, /^references\\/[^/]+\\/[A-Za-z0-9_-]{11}\\/thumbnail\\.(?:jpg|jpeg|png)$/i, 'reference_thumbnail_key');\nexact(avatarReferenceKey, /^shared\\/assets\\/avatar\\/.+\\.(?:jpg|jpeg|png|webp)$/i, 'avatar_reference_key');\nif (thumbnailRetrySourceKey) {\n  if (!new RegExp(`^videos/row-${rowId}/60_publishing/thumbnail_raw_ai\\.v[0-9]{3}\\.candidate_[0-9]{3}\\.(?:jpg|jpeg|png|webp)$`, 'i').test(thumbnailRetrySourceKey)) blockers.push('invalid_thumbnail_retry_source_key');\n  if (!thumbnailRetryReason) blockers.push('thumbnail_retry_reason_required');\n}\nreturn [{ json: {\n  ...input,\n  channel_id: 'channel-2',\n  row_id: rowId,\n  storage_bucket: bucket,\n  project_object_prefix: prefix,\n  package_version: packageVersion,\n  exact_title: exactTitle,\n  script_manifest_key: scriptManifestKey,\n  timeline_key: timelineKey,\n  speech_map_key: speechMapKey,\n  final_video_key: finalVideoKey,\n  final_qc_key: finalQcKey,\n  reference_thumbnail_key: referenceThumbnailKey,\n  avatar_reference_key: avatarReferenceKey,\n  thumbnail_retry_source_key: thumbnailRetrySourceKey,\n  thumbnail_retry_reason: thumbnailRetryReason,\n  allow_real_image_generation: allowRealImageGeneration,\n  max_thumbnail_attempts: maxThumbnailAttempts,\n  publishing_build_allowed: blockers.length === 0,\n  blockers,\n  publishing_stage: 'input_normalized'\n} }];"
+      },
+      "position": [
+        -680,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-publishing-input-ready",
+      "name": "Publishing Input Ready?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-publishing-input-valid",
+              "leftValue": "={{ $json.publishing_build_allowed === true ? 'valid' : 'invalid' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "valid"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        -440,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-publishing-mark-building",
+      "name": "Mark C2 Publishing Package Building",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_status",
+              "id": "publishing_status",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_last_error",
+              "id": "publishing_last_error",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "Building Publishing Package",
+            "publishing_last_error": "",
+            "publishing_status": "building",
+            "review_notes": "={{ `Stage 11 is validating exact final ${$json.final_video_key}, final QC ${$json.final_qc_key}, original thumbnail ${$json.reference_thumbnail_key}, and approved avatar. No YouTube upload is allowed in this workflow.` }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        -180,
+        -180
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-publishing-build",
+      "name": "Build Immutable Publishing Package",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "none",
+        "contentType": "json",
+        "jsonBody": "={{ JSON.stringify({ row_id: $('Normalize Publishing Package Input').first().json.row_id, run_id: String($('Normalize Publishing Package Input').first().json.run_id || ''), storage_bucket: 'channel-2', project_object_prefix: $('Normalize Publishing Package Input').first().json.project_object_prefix, package_version: $('Normalize Publishing Package Input').first().json.package_version, exact_title: $('Normalize Publishing Package Input').first().json.exact_title, script_manifest_key: $('Normalize Publishing Package Input').first().json.script_manifest_key, timeline_key: $('Normalize Publishing Package Input').first().json.timeline_key, speech_map_key: $('Normalize Publishing Package Input').first().json.speech_map_key, final_video_key: $('Normalize Publishing Package Input').first().json.final_video_key, final_qc_key: $('Normalize Publishing Package Input').first().json.final_qc_key, reference_thumbnail_key: $('Normalize Publishing Package Input').first().json.reference_thumbnail_key, avatar_reference_key: $('Normalize Publishing Package Input').first().json.avatar_reference_key, thumbnail_retry_source_key: $('Normalize Publishing Package Input').first().json.thumbnail_retry_source_key || '', thumbnail_retry_reason: $('Normalize Publishing Package Input').first().json.thumbnail_retry_reason || '', allow_real_image_generation: $('Normalize Publishing Package Input').first().json.allow_real_image_generation === true, force_thumbnail_regenerate: false, max_thumbnail_attempts: $('Normalize Publishing Package Input').first().json.max_thumbnail_attempts, dry_run: false }) }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 7200000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "http://channel2-visual-helper:8787/c2/publishing-package"
+      },
+      "position": [
+        80,
+        -180
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-publishing-validate",
+      "name": "Validate Publishing Package Result",
+      "parameters": {
+        "jsCode": "const input = $('Normalize Publishing Package Input').first().json;\nconst result = $json || {};\nconst pkg = result.publisher_package || {};\nconst assets = pkg.assets || {};\nconst settings = pkg.youtube_upload_settings || {};\nconst qc = pkg.qc || {};\nconst issues = [];\nconst mutable = /(?:^|\\/)(?:latest|current|tmp|candidate)(?:[._\\/-]|$)|\\/generated\\/|channel-1/i;\nif (result.ok !== true) issues.push('helper_ok_not_true');\nif (result.safe_stop !== true || result.youtube_upload_skipped !== true || pkg.youtube_upload_skipped !== true) issues.push('youtube_safe_stop_missing');\nif (String(result.status || '') !== 'publishing_package_ready') issues.push('unexpected_package_status');\nif (String(pkg.schema_version || '') !== 'c2_publisher_package.v1') issues.push('invalid_package_schema');\nif (String(pkg.channel_id || '') !== 'channel-2' || String(pkg.row_id || '') !== input.row_id) issues.push('channel_or_row_mismatch');\nif (String(pkg.package_version || '') !== input.package_version) issues.push('package_version_mismatch');\nif (String(pkg.title || '').normalize('NFC') !== input.exact_title) issues.push('exact_title_mismatch');\nif (/\\uFFFD|Ã.|Â.|â€|ð./.test(JSON.stringify({ title: pkg.title, description: pkg.description, tags: pkg.tags }))) issues.push('metadata_encoding_invalid');\nconst packageKey = String(result.publisher_package_key || '');\nconst pointerKey = String(result.publisher_package_pointer_key || '');\nif (packageKey !== `videos/row-${input.row_id}/60_publishing/publisher_package.${input.package_version}.json`) issues.push('invalid_versioned_package_key');\nif (pointerKey !== `videos/row-${input.row_id}/60_publishing/publisher_package.json`) issues.push('invalid_package_pointer_key');\nif (!/^[a-f0-9]{64}$/.test(String(pkg.input_signature || ''))) issues.push('invalid_package_signature');\nif (String(assets.final_video?.key || '') !== input.final_video_key || mutable.test(String(assets.final_video?.key || ''))) issues.push('wrong_final_video_asset');\nif (String(assets.thumbnail?.key || '') !== `videos/row-${input.row_id}/60_publishing/thumbnail_final.${input.package_version}.jpg`) issues.push('wrong_thumbnail_asset');\nif (Number(assets.thumbnail?.size_bytes || 0) <= 0 || Number(assets.thumbnail?.size_bytes || 0) >= 2 * 1024 * 1024) issues.push('thumbnail_size_invalid');\nif (String(assets.captions_fr?.key || '') !== `videos/row-${input.row_id}/60_publishing/captions.fr.${input.package_version}.srt` || String(assets.captions_fr?.language || '') !== 'fr') issues.push('wrong_captions_asset');\nif (qc.passed !== true || qc.final_render_passed !== true || qc.metadata_passed !== true || qc.captions_passed !== true || qc.thumbnail_passed !== true || qc.title_exact !== true || qc.two_thumbnail_references_used !== true) issues.push('package_qc_not_passed');\nif (String(settings.category_id || '') !== '17') issues.push('youtube_category_not_sports');\nif (settings.video_language !== 'fr' || settings.title_language !== 'fr' || settings.description_language !== 'fr') issues.push('youtube_language_not_french');\nif (settings.made_for_kids !== false || settings.contains_synthetic_media !== false || settings.privacy_status !== 'private') issues.push('youtube_base_config_invalid');\nif (settings.notify_subscribers !== true || settings.publish_to_subscriptions_feed !== true) issues.push('subscription_delivery_config_invalid');\nfor (const value of [packageKey, assets.final_video?.key, assets.thumbnail?.key, assets.captions_fr?.key]) if (mutable.test(String(value || ''))) issues.push('mutable_or_cross_channel_path_detected');\nreturn [{ json: {\n  ...input,\n  publishing_result: result,\n  publisher_package: pkg,\n  publishing_package_valid: issues.length === 0,\n  publishing_retryable: result.retryable === true,\n  publishing_error_status: Number(result.http_status || result.statusCode || 0),\n  publishing_error: String(result.error_message || result.error_code || result.status || ''),\n  publishing_validation_errors: [...new Set(issues)],\n  publishing_stage: 'package_result_validated'\n} }];"
+      },
+      "position": [
+        340,
+        -260
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-publishing-result-valid",
+      "name": "Publishing Package Valid?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c2-publishing-result-valid-condition",
+              "leftValue": "={{ $json.publishing_package_valid === true ? 'valid' : 'invalid' }}",
+              "operator": {
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "valid"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        600,
+        -260
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3
+    },
+    {
+      "id": "c2-publishing-normalize-error",
+      "name": "Normalize Publishing Package Error",
+      "parameters": {
+        "jsCode": "const input = $('Normalize Publishing Package Input').first().json;\nconst raw = $json || {};\nconst error = raw.error || raw;\nconst status = Number(raw.statusCode || error.statusCode || error.httpCode || 0);\nconst detail = error.detail && typeof error.detail === 'object' ? JSON.stringify(error.detail) : error.detail;\nconst message = String(error.message || error.description || detail || JSON.stringify(error)).slice(0, 1800);\nreturn [{ json: {\n  ...input,\n  publishing_package_valid: false,\n  publishing_error_status: status,\n  publishing_retryable: [0, 408, 429, 500, 502, 503, 504].includes(status),\n  publishing_error: `Publishing package build failed: ${message}`,\n  publishing_validation_errors: [`publishing_package_http_${status || 'unknown'}`],\n  publishing_stage: 'package_builder_error'\n} }];"
+      },
+      "position": [
+        340,
+        40
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-publishing-mark-ready",
+      "name": "Mark C2 Publishing Package Ready",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_status",
+              "id": "publishing_status",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_title",
+              "id": "publishing_title",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_metadata_url",
+              "id": "publishing_metadata_url",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_package_key",
+              "id": "publishing_package_key",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_package_url",
+              "id": "publishing_package_url",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_package_hash",
+              "id": "publishing_package_hash",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_description",
+              "id": "publishing_description",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_tags",
+              "id": "publishing_tags",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_chapters",
+              "id": "publishing_chapters",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "generated_thumbnail_minio_key",
+              "id": "generated_thumbnail_minio_key",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "generated_thumbnail_url",
+              "id": "generated_thumbnail_url",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "generated_thumbnail",
+              "id": "generated_thumbnail",
+              "readOnly": false,
+              "removed": false,
+              "type": "array"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "captions_fr_minio_key",
+              "id": "captions_fr_minio_key",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "captions_fr_url",
+              "id": "captions_fr_url",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "youtube_category_id",
+              "id": "youtube_category_id",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "youtube_upload_config",
+              "id": "youtube_upload_config",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publisher_sync_status",
+              "id": "publisher_sync_status",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_last_error",
+              "id": "publishing_last_error",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "captions_fr_minio_key": "={{ $json.publisher_package.assets.captions_fr.key }}",
+            "captions_fr_url": "={{ $json.publisher_package.assets.captions_fr.url }}",
+            "generated_thumbnail": "={{ JSON.stringify([{ title: $json.publisher_package.assets.thumbnail.key.split('/').pop(), url: $json.publisher_package.assets.thumbnail.url, path: $json.publisher_package.assets.thumbnail.key, mimetype: 'image/jpeg', size: Number($json.publisher_package.assets.thumbnail.size_bytes || 0) }]) }}",
+            "generated_thumbnail_minio_key": "={{ $json.publisher_package.assets.thumbnail.key }}",
+            "generated_thumbnail_url": "={{ $json.publisher_package.assets.thumbnail.url }}",
+            "progress": "Ready to Upload",
+            "publisher_sync_status": "pending_source_sync",
+            "publishing_chapters": "={{ JSON.stringify($json.publisher_package.chapters) }}",
+            "publishing_description": "={{ $json.publisher_package.description }}",
+            "publishing_last_error": "",
+            "publishing_metadata_url": "={{ `https://minio-api.jcortesn8n.cfd/channel-2/${$json.publisher_package.artifact_keys.metadata}` }}",
+            "publishing_package_hash": "={{ $json.publisher_package.input_signature }}",
+            "publishing_package_key": "={{ $json.publishing_result.publisher_package_key }}",
+            "publishing_package_url": "={{ $json.publishing_result.publisher_package_url }}",
+            "publishing_status": "ready_to_upload",
+            "publishing_tags": "={{ JSON.stringify($json.publisher_package.tags) }}",
+            "publishing_title": "={{ $json.publisher_package.title }}",
+            "review_notes": "={{ `Stage 11 package ${$json.publishing_result.publisher_package_key} passed metadata, captions, thumbnail, exact-title, and final-render gates. It is ready for automatic Publisher sync.` }}",
+            "youtube_category_id": "={{ $json.publisher_package.youtube_upload_settings.category_id }}",
+            "youtube_upload_config": "={{ JSON.stringify($json.publisher_package.youtube_upload_settings) }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        860,
+        -400
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-publishing-ready-output",
+      "name": "Publishing Package Ready Output",
+      "parameters": {
+        "jsCode": "const base = $('Validate Publishing Package Result').first().json;\nconst result = base.publishing_result || {};\nconst pkg = base.publisher_package || {};\nreturn [{ json: {\n  ...base,\n  schema_version: 'c2_publishing_package_output.v1',\n  ok: true,\n  safe_stop: true,\n  youtube_upload_skipped: true,\n  final_stage: 'c2_publishing_package_ready',\n  progress: 'Ready to Upload',\n  publisher_package_key: result.publisher_package_key,\n  publisher_package_url: result.publisher_package_url,\n  publisher_package_pointer_key: result.publisher_package_pointer_key,\n  thumbnail_key: pkg.assets?.thumbnail?.key || '',\n  captions_key: pkg.assets?.captions_fr?.key || '',\n  next_required_stage: 'publisher_source_sync'\n} }];"
+      },
+      "position": [
+        1120,
+        -400
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "oNrZ1MRNISFMcMFY",
+          "name": "NocoDB Token account"
+        }
+      },
+      "id": "c2-publishing-mark-blocked",
+      "name": "Mark C2 Publishing Package Blocked",
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "fieldsMapper": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "progress",
+              "id": "progress",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_status",
+              "id": "publishing_status",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "publishing_last_error",
+              "id": "publishing_last_error",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            },
+            {
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "review_notes",
+              "id": "review_notes",
+              "readOnly": false,
+              "removed": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "progress": "={{ $json.publishing_retryable === true ? 'Publishing Package Retry Pending' : 'Publishing Package Failed' }}",
+            "publishing_last_error": "={{ [...new Set([...(Array.isArray($json.blockers) ? $json.blockers : []), ...(Array.isArray($json.publishing_validation_errors) ? $json.publishing_validation_errors : []), $json.publishing_error].filter(Boolean))].join(' | ').slice(0, 1800) }}",
+            "publishing_status": "={{ $json.publishing_retryable === true ? 'retry_pending' : 'failed' }}",
+            "review_notes": "={{ `Stage 11 stopped safely without a YouTube call. The approved final render remains valid and a retry must resume at Stage 11 only. ${[...new Set([...(Array.isArray($json.blockers) ? $json.blockers : []), ...(Array.isArray($json.publishing_validation_errors) ? $json.publishing_validation_errors : []), $json.publishing_error].filter(Boolean))].join(' | ') || 'Publishing package validation failed.'}`.slice(0, 1800) }}"
+          }
+        },
+        "id": "={{ $json.row_id }}",
+        "operation": "update",
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ptxk854g2oporrb"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mtbwf80vx0rzfen"
+        },
+        "workspaceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wgbla6gg"
+        }
+      },
+      "position": [
+        860,
+        80
+      ],
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 4
+    },
+    {
+      "id": "c2-publishing-blocked-output",
+      "name": "Blocked Publishing Package Output",
+      "parameters": {
+        "jsCode": "const base = $json || {};\nconst reasons = [...new Set([...(Array.isArray(base.blockers) ? base.blockers : []), ...(Array.isArray(base.publishing_validation_errors) ? base.publishing_validation_errors : []), base.publishing_error].map(value => String(value || '').trim()).filter(Boolean))];\nconst retryable = base.publishing_retryable === true || [0, 408, 429, 500, 502, 503, 504].includes(Number(base.publishing_error_status || 0));\nreturn [{ json: {\n  ...base,\n  schema_version: 'c2_publishing_package_output.v1',\n  ok: false,\n  safe_stop: true,\n  youtube_upload_skipped: true,\n  retryable,\n  final_stage: retryable ? 'c2_publishing_package_retry_pending' : 'c2_publishing_package_failed',\n  progress: retryable ? 'Publishing Package Retry Pending' : 'Publishing Package Failed',\n  blockers: reasons,\n  preserve_final_render: true,\n  resume_from_stage: 11,\n  next_required_stage: retryable ? 'retry_publishing_package_only' : 'inspect_publishing_package_failure'\n} }];"
+      },
+      "position": [
+        1120,
+        80
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-publishing-contract",
+      "name": "Stage 11 Contract",
+      "parameters": {
+        "color": 4,
+        "content": "Channel 2 Stage 11 only.\n\nConsumes the exact immutable final MP4/QC, script, full timeline, speech map, original reference thumbnail, and approved avatar. It creates or reuses versioned metadata, French captions, a two-reference thumbnail, QC, and one publisher package under 60_publishing.\n\nIt never touches Channel 1, never infers latest/current/candidate/generated paths, and never calls YouTube. Success stops at Ready to Upload for automatic Publisher sync. The stable publisher_package.json pointer resolves to one immutable versioned package.",
+        "height": 310,
+        "width": 1240
+      },
+      "position": [
+        -920,
+        -520
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "parentFolderId": "tWjotqvWUVfHzlr4",
+  "pinData": null,
+  "settings": {
+    "availableInMCP": false,
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "triggerCount": 0,
+  "updatedAt": "2026-07-26T20:36:57.026+00:00",
+  "versionCounter": 8,
+  "versionId": "da20cc60-6bd0-483a-982b-429587f3c68e"
+}

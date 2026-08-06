@@ -1,0 +1,129 @@
+{
+  "active": true,
+  "activeVersionId": "aff597bc-a23c-4151-8365-f4a662103178",
+  "connections": {
+    "Call C2 Script Helper": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize Adapted Script Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize C2 Script Input": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Call C2 Script Helper",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize C2 Script Input",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-07-04T16:37:03.504+00:00",
+  "description": null,
+  "id": "PGDwkZBrtKKFeGri",
+  "isArchived": false,
+  "meta": null,
+  "name": "C2 SCRIPT ADAPTATION subworkflow - STAGE 1",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "c2-script-trigger",
+      "name": "When Executed by Another Workflow",
+      "parameters": {},
+      "position": [
+        -700,
+        0
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "c2-script-normalize",
+      "name": "Normalize C2 Script Input",
+      "parameters": {
+        "jsCode": "function first(...values) {\n  for (const value of values) if (value !== undefined && value !== null && value !== '') return value;\n  return '';\n}\nconst duration = Number(first($json.target_duration_seconds, $json.target?.duration_target_seconds, 600));\nconst targetDuration = Number.isFinite(duration) && duration >= 300 ? duration : 600;\nreturn [{ json: {\n  ...$json,\n  channel_id: 'channel-2',\n  language: 'fr',\n  row_id: String(first($json.row_id, $json.Id, $json.id, '')),\n  video_title: first($json.adapted_title_fr, $json.video_title, $json.title, ''),\n  adapted_title_fr: first($json.adapted_title_fr, $json.video_title, $json.title, ''),\n  source_title_original: first($json.source_title_original, $json.reference_video_title_original, ''),\n  reference_video_url: first($json.reference_video_url, ''),\n  reference_video_id: first($json.reference_video_id, ''),\n  target_duration_seconds: targetDuration,\n  style_version: 'gym_coach_avatar_v1',\n  target: { resolution: '1920x1080', fps: 30, duration_target_seconds: targetDuration, preview: true },\n  text_color_rule: 'Do not use #FF7300 for primary text. Use black/white primary text and semantic red/green/yellow accents only.',\n  script_stage: 'input_normalized_transcript_adaptation'\n} }];"
+      },
+      "position": [
+        -430,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c2-script-call-helper",
+      "name": "Call C2 Script Helper",
+      "parameters": {
+        "authentication": "none",
+        "contentType": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $json.reference_video_url, adapted_title_fr: $json.adapted_title_fr || $json.video_title, source_title_original: $json.source_title_original || '', row_id: String($json.row_id || ''), run_id: String($json.run_id || ''), storage_bucket: $json.storage_bucket || 'channel-2', project_object_prefix: $json.project_object_prefix || '', target_duration_seconds: Number($json.target_duration_seconds || 600), adaptation_notes: $json.adaptation_notes || '', language_priority: ['en','en-US','en-GB','en-orig'] }) }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 7200000
+        },
+        "provideSslCertificates": false,
+        "sendBody": true,
+        "sendHeaders": false,
+        "sendQuery": false,
+        "specifyBody": "json",
+        "url": "http://channel2-visual-helper:8787/c2/adapt-youtube-script"
+      },
+      "position": [
+        -130,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c2-script-adapt-from-transcript",
+      "name": "Normalize Adapted Script Output",
+      "parameters": {
+        "jsCode": "const input = $('Normalize C2 Script Input').first().json;\nconst body = { ...$json };\nif (body.ok !== true) {\n  const detail = body.detail || body;\n  throw new Error('C2 script helper failed: ' + JSON.stringify(detail).slice(0, 1200));\n}\nreturn [{ json: {\n  ...input,\n  ...body,\n  ok: true,\n  script_stage: 'script_adapted_from_reference_transcript',\n  next_required_stage: 'human_script_review_then_visual_planner'\n} }];"
+      },
+      "position": [
+        170,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    }
+  ],
+  "parentFolderId": "tWjotqvWUVfHzlr4",
+  "pinData": {},
+  "settings": {
+    "availableInMCP": false,
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "triggerCount": 0,
+  "updatedAt": "2026-07-17T02:27:10.735+00:00",
+  "versionCounter": 8,
+  "versionId": "aff597bc-a23c-4151-8365-f4a662103178"
+}
